@@ -36,7 +36,7 @@ export const NAV = [
 
 export const FEATURED = [
   { n: '01', kind: 'Landing page · TikTok Shop', title: 'Trilha Fashion', desc: 'Landing page do programa oficial de aceleração do TikTok Shop para sellers de moda.', href: 'https://trilhafashion.com.br', domain: 'trilhafashion.com.br', img: '/textures/project/trilhafashion.webp', accent: '#FE2C55', tags: [T.next, T.react, T.tailwind, T.vercel] },
-  { n: '02', kind: 'Landing page premium · Música e mentoria', title: 'Carol Santosha', desc: 'Landing page da cantora e mentora Mama Carol Santosha, com tambor gerado ao vivo no navegador, quiz da voz e a jornada da mentoria Voz das Onças.', href: 'https://lpcarolsanthosa-production.up.railway.app/', domain: 'lpcarolsanthosa-production.up.railway.app', img: '/textures/project/carolsantosha.webp', accent: '#D4AF37', tags: [T.astro, T.gsap, T.tailwind, T.js] },
+  { n: '02', kind: 'Loja online · Floricultura', title: 'Natureza em Flores', desc: 'Loja online da floricultura Natureza em Flores, com catálogo de buquês e presentes, carrinho, pagamento com Pix ou cartão e escolha do dia da entrega.', href: 'https://naturezaemflores.com.br', domain: 'naturezaemflores.com.br', img: '/textures/project/natureza-em-flores.webp', accent: '#E98300', tags: [T.next, T.react, T.tailwind, T.supabase] },
   { n: '03', kind: 'Sistema interno · Origenow', title: 'Consulta em Massa TTS', desc: 'Sistema de pesquisa e analytics para marketplaces, usado pelo time de inteligência comercial da Origenow.', href: 'https://analytics.origenow.com.br', domain: 'analytics.origenow.com.br', img: '/textures/project/consulta-tts-home.webp', accent: '#6366F1', tags: [T.next, T.node, T.postgres, T.tailwind] },
   { n: '04', kind: 'Institucional e catálogo', title: 'A Constrular', desc: 'Site institucional e catálogo de uma distribuidora de materiais de construção de Manhuaçu, com seis unidades na região.', href: 'https://aconstrular.com.br', domain: 'aconstrular.com.br', img: '/textures/project/constrular.png', accent: '#F59E0B', tags: [T.next, T.react, T.tailwind, T.vercel] },
   { n: '05', kind: 'Contabilidade para e-commerce', title: 'ContMinas', desc: 'Site de uma contabilidade especializada em vendedores da Amazon e do Mercado Livre, com SEO técnico e performance.', href: 'https://soucontminas.com.br', domain: 'soucontminas.com.br', img: '/textures/project/contminas.png', accent: '#10B981', tags: [T.next, T.react, T.tailwind, T.vercel] },
@@ -97,7 +97,7 @@ export const SERVICES = [
       'Integrações: analytics, pixel, CRM, checkout e WhatsApp',
       'Performance e SEO técnico',
     ],
-    cases: ['Carol Santosha', 'Trilha Fashion'],
+    cases: ['Natureza em Flores', 'Trilha Fashion'],
     featured: true,
   },
   {
