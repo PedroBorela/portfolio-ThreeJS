@@ -16,13 +16,16 @@ const Dor = () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION, () => {
         revelar(root);
-        const ida = { trigger: root, start: 'top 85%', end: 'center 55%', scrub: 0.8 };
-        gsap.fromTo('[data-lado="duvida"]', { xPercent: -8 }, { xPercent: 0, ease: 'none', scrollTrigger: ida });
-        gsap.fromTo('[data-lado="resposta"]', { xPercent: 8 }, { xPercent: 0, ease: 'none', scrollTrigger: ida });
+        // Cada lado chegando da sua borda só na tela larga: no celular deslocava o texto da margem
+        if (window.matchMedia('(min-width: 861px)').matches) {
+          const ida = { trigger: root, start: 'top 85%', end: 'center 55%', scrub: 0.8 };
+          gsap.fromTo('[data-lado="duvida"]', { xPercent: -8 }, { xPercent: 0, ease: 'none', scrollTrigger: ida });
+          gsap.fromTo('[data-lado="resposta"]', { xPercent: 8 }, { xPercent: 0, ease: 'none', scrollTrigger: ida });
+        }
         gsap.fromTo(
           '[data-aspas]',
-          { yPercent: 40, rotate: -8 },
-          { yPercent: 0, rotate: 0, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'center center', scrub: true } },
+          { y: 24, rotate: -8 },
+          { y: 0, rotate: 0, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'center center', scrub: true } },
         );
         gsap.fromTo(
           '[data-divisa]',
@@ -44,14 +47,24 @@ const Dor = () => {
 
         <div className="mt-[clamp(96px,11vw,170px)] grid grid-cols-1 gap-12 wide:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)] wide:gap-[clamp(40px,5vw,88px)]">
           <figure data-lado="duvida" className="relative m-0 flex flex-col gap-8">
-            <span
+            {/* Aspas desenhadas em SVG e no fluxo, acima do rótulo: o glifo grande da Gorgias passava
+                por cima de "A dúvida" e o Safari cortava a tinta que saía da caixa da letra */}
+            <svg
               data-aspas=""
               aria-hidden="true"
-              className="pointer-events-none absolute -left-[0.06em] -top-[0.42em] select-none font-destaque text-[clamp(160px,22vw,340px)] leading-none text-pb-slime"
+              viewBox="0 0 48 40"
+              preserveAspectRatio="xMinYMid meet"
+              fill="currentColor"
+              className="block aspect-[6/5] h-[clamp(40px,4.6vw,68px)] w-auto self-start origin-bottom-left text-pb-slime"
             >
-              “
-            </span>
-            <span className="relative text-[14px] font-medium text-pb-apoio">{DOR.labelDuvida}</span>
+              {[0, 25].map((x) => (
+                <g key={x} transform={`translate(${x} 0)`}>
+                  <circle cx="11.5" cy="28" r="11" />
+                  <path d="M0.5 28 C0.5 14 7 4.5 19 0.5 L21 5.5 C13.5 9.5 10.5 15 11 19 Z" />
+                </g>
+              ))}
+            </svg>
+            <span className="-mt-3 text-[14px] font-medium text-pb-apoio">{DOR.labelDuvida}</span>
             <blockquote
               data-split=""
               className="relative m-0 font-display text-[clamp(30px,3.6vw,56px)] font-semibold leading-[1.1] tracking-[-0.03em] text-pb-texto"

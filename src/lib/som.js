@@ -43,10 +43,12 @@ const carregar = async (arq) => {
   return buffers[arq];
 };
 
-// Primeiro gesto do visitante: cria o contexto e já baixa todos os sons
+// Primeiro gesto do visitante: cria o contexto e já baixa todos os sons.
+// No celular (iOS principalmente) só toque que termina libera áudio: touchend, pointerup ou click.
+// touchstart/pointerdown de dedo não contam, então o contexto nascia mudo e ficava assim.
 const destravar = () => {
   if (ctx) {
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
     return;
   }
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -55,11 +57,23 @@ const destravar = () => {
   mestre = ctx.createGain();
   mestre.gain.value = 0.9;
   mestre.connect(ctx.destination);
+  // Um quadro de silêncio dentro do gesto: o Safari antigo só destrava assim
+  const vazio = ctx.createBufferSource();
+  vazio.buffer = ctx.createBuffer(1, 1, 22050);
+  vazio.connect(ctx.destination);
+  vazio.start(0);
+  if (ctx.state !== 'running') ctx.resume().catch(() => {});
   Object.values(MAPA).forEach(({ arq }) => [arq].flat().forEach(carregar));
 };
 
 if (typeof window !== 'undefined') {
-  ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => window.addEventListener(ev, destravar, { capture: true, passive: true }));
+  ['pointerdown', 'pointerup', 'keydown', 'touchend', 'click'].forEach((ev) =>
+    window.addEventListener(ev, destravar, { capture: true, passive: true }),
+  );
+  // Volta do app em segundo plano: o iOS deixa o contexto "interrupted"
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
+  });
 }
 
 // Hover: cada passada usa o próximo toque da lista, numa altura um pouco diferente,
@@ -68,7 +82,10 @@ const ALTURAS = [1, 1.12, 0.94, 1.19, 1.06];
 let giro = 0;
 
 export async function tocar(nome, { forcar = false, taxa } = {}) {
-  if ((!ativo && !forcar) || !ctx || ctx.state !== 'running') return;
+  if ((!ativo && !forcar) || !ctx) return;
+  // Primeiro toque no celular: o contexto acabou de ser criado e ainda está retomando
+  if (ctx.state !== 'running') await ctx.resume().catch(() => {});
+  if (ctx.state !== 'running') return;
   const item = MAPA[nome];
   if (!item) return;
   // O mesmo som não repete em menos de 70 ms (hover passando rápido por uma lista)
