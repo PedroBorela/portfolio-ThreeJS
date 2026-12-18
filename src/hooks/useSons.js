@@ -6,6 +6,7 @@ const ALVO = 'a[href], button, [data-som-passar]';
 // Sons por delegação, num lugar só: passar o mouse em link/botão/card toca "passar",
 // clicar toca "clique". Um elemento pode pedir outro som com data-som="tema" ou
 // calar com data-som="nenhum" (quando o próprio componente toca o som certo).
+// data-nota="1.12" transforma o elemento numa tecla: hover e toque tocam essa altura.
 export function useSons() {
   useEffect(() => {
     const fino = window.matchMedia('(pointer: fine)');
@@ -16,9 +17,17 @@ export function useSons() {
     const mexeu = (e) => {
       ultimoMovimento = e.timeStamp;
     };
+    const nota = (e) => {
+      const letra = e.target instanceof Element ? e.target.closest('[data-nota]') : null;
+      if (letra) tocar('letra', { taxa: Number(letra.dataset.nota) });
+      return Boolean(letra);
+    };
     const sobre = (e) => {
       if (!fino.matches) return;
-      if (e.timeStamp - ultimoMovimento > 150 || e.timeStamp - ultimoClique < 900) return;
+      if (e.timeStamp - ultimoMovimento > 150) return;
+      // Letras do rodapé: cada uma toca a própria nota, mesmo logo depois de um clique
+      if (nota(e)) return;
+      if (e.timeStamp - ultimoClique < 900) return;
       const el = e.target instanceof Element ? e.target.closest(ALVO) : null;
       if (!el || el.contains(e.relatedTarget)) return;
       if (el.dataset.som === 'nenhum' && !el.hasAttribute('data-som-passar')) return;
@@ -26,6 +35,7 @@ export function useSons() {
     };
     const clique = (e) => {
       ultimoClique = e.timeStamp;
+      if (nota(e)) return;
       const el = e.target instanceof Element ? e.target.closest('a[href], button, [data-som]') : null;
       if (!el) return;
       const nome = el.dataset.som;

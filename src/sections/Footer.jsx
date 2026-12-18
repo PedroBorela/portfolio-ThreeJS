@@ -8,7 +8,14 @@ import { Bordao, LogoIcon } from '../components/brand/Logo';
 
 // A assinatura em letras grandes; o ".dev" acende em verde legível
 const cor = (nome) => `rgb(${getComputedStyle(document.documentElement).getPropertyValue(nome).trim().split(/\s+/).join(',')})`;
-const WORDS = [{ t: 'pedroborela', verde: false }, { t: '.dev', verde: true }];
+const WORDS = [
+  { t: 'pedroborela', verde: false, inicio: 0 },
+  { t: '.dev', verde: true, inicio: 11 },
+];
+// O nome é um teclado: uma nota por letra, subindo na escala pentatônica (em semitons).
+// Começa bem abaixo porque o chime original já é agudo (~4 kHz)
+const ESCALA = [-26, -24, -22, -19, -17, -14, -12, -10, -7, -5, -2, 0, 2, 5, 7];
+const nota = (i) => (2 ** (ESCALA[i] / 12)).toFixed(4);
 
 const Footer = () => {
   const rootRef = useRef(null);
@@ -93,7 +100,7 @@ const Footer = () => {
         <div
           ref={nameRef}
           aria-hidden="true"
-          className="mb-5 mt-[clamp(40px,6vw,72px)] flex w-max select-none items-end overflow-hidden pb-[0.04em] font-display text-[100px] font-extrabold leading-[0.95] tracking-[-0.05em]"
+          className="mb-5 mt-[clamp(40px,6vw,72px)] flex w-max select-none items-end overflow-hidden pb-[0.04em] pr-[0.06em] font-display text-[100px] font-extrabold leading-[0.95] tracking-[-0.05em]"
         >
           {WORDS.map((word) => (
             <span key={word.t} className="contents">
@@ -101,7 +108,9 @@ const Footer = () => {
                 <span
                   key={i}
                   data-foot-letter=""
+                  data-nota={nota(word.inicio + i)}
                   onMouseEnter={fillLetter}
+                  onClick={fillLetter}
                   data-verde={word.verde || undefined}
                   className={`inline-block ${word.verde ? 'text-pb-verde' : 'text-pb-texto'}`}
                 >

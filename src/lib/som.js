@@ -20,6 +20,7 @@ const MAPA = {
   card: { arq: 'ui_pop', vol: 0.22 }, // cada card entrando na tela
   ligar: { arq: 'digital_click', vol: 0.3 }, // o próprio botão de som
   passo: { arq: 'chime', vol: 0.28 }, // cada passo do processo acendendo
+  letra: { arq: 'chime', vol: 0.2, pausa: 35, dura: 0.9 }, // cada letra do nome no rodapé é uma nota
 };
 
 let ctx = null;
@@ -98,9 +99,10 @@ export async function tocar(nome, { forcar = false, taxa } = {}) {
   if (ctx.state !== 'running') return;
   const item = MAPA[nome];
   if (!item) return;
-  // O mesmo som não repete em menos de 70 ms (hover passando rápido por uma lista)
+  // O mesmo som não repete em menos de 70 ms (hover passando rápido por uma lista);
+  // as letras do rodapé aceitam menos, para a passada soar como escala
   const agora = performance.now();
-  if (ultimos[nome] && agora - ultimos[nome] < 70) return;
+  if (ultimos[nome] && agora - ultimos[nome] < (item.pausa ?? 70)) return;
   ultimos[nome] = agora;
   let arq = item.arq;
   let rate = taxa || 1;
@@ -118,6 +120,13 @@ export async function tocar(nome, { forcar = false, taxa } = {}) {
   fonte.playbackRate.value = rate;
   fonte.connect(ganho).connect(mestre);
   fonte.start();
+  // Nota grave toca mais devagar e ficaria longa demais: some até "dura" segundos
+  if (item.dura) {
+    const t = ctx.currentTime;
+    ganho.gain.setValueAtTime(item.vol, t);
+    ganho.gain.exponentialRampToValueAtTime(0.001, t + item.dura);
+    fonte.stop(t + item.dura);
+  }
 }
 
 export const somAtivo = () => ativo;
