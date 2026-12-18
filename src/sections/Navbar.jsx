@@ -7,6 +7,8 @@ import { useLenisInstance } from '../hooks/useLenis';
 import MagneticButton from '../components/ui/MagneticButton';
 import { Assinatura } from '../components/brand/Logo';
 import BotaoTema from '../components/ui/BotaoTema';
+import BotaoSom from '../components/ui/BotaoSom';
+import { tocar } from '../lib/som';
 
 const Navbar = ({ path }) => {
   const rootRef = useRef(null);
@@ -66,6 +68,7 @@ const Navbar = ({ path }) => {
   useEffect(() => {
     const tl = menuTl.current;
     if (!tl) return undefined;
+    if (tl.progress() > 0 || open) tocar(open ? 'abrir' : 'fechar');
     if (matches(REDUCE)) tl.progress(open ? 1 : 0).pause();
     else if (open) tl.timeScale(1).play();
     else tl.timeScale(1.4).reverse();
@@ -163,6 +166,7 @@ const Navbar = ({ path }) => {
           </nav>
 
           <div className="flex items-center gap-3 justify-self-end">
+            <BotaoSom className="hidden sm:flex" />
             <BotaoTema />
             <MagneticButton
               href="#contact"
@@ -174,6 +178,7 @@ const Navbar = ({ path }) => {
             <button
               ref={burgerRef}
               type="button"
+              data-som="nenhum"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -229,6 +234,9 @@ const Navbar = ({ path }) => {
             <a href={`mailto:${EMAIL}`} className="text-pb-azul transition-colors hover:text-pb-texto">
               {EMAIL}
             </a>
+          </div>
+          <div data-menu-foot="" className="flex items-center gap-3 text-[15px] text-pb-apoio sm:hidden">
+            <BotaoSom /> Sons do site
           </div>
           <a data-menu-foot="" href="#contact" onClick={closeMenu} className="btn btn-slime w-full">
             {NAV_CTA}

@@ -102,7 +102,7 @@ const Cursor = () => {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[91] box-content flex h-24 w-24 items-center justify-center rounded-full border-2 border-pb-texto/30 opacity-0"
+        className="pointer-events-none fixed left-0 top-0 z-[91] box-content flex h-24 w-24 items-center justify-center rounded-full border-2 border-pb-texto/30 opacity-0 backdrop-blur-[6px]"
       >
         <span ref={labelRef} className="whitespace-nowrap text-sm font-bold text-pb-texto opacity-0" />
       </div>

@@ -20,6 +20,7 @@ const BotaoTema = ({ className = '' }) => {
   return (
     <button
       type="button"
+      data-som="tema"
       onClick={clicar}
       aria-pressed={escuro}
       aria-label={escuro ? 'Usar tema claro' : 'Usar tema escuro'}

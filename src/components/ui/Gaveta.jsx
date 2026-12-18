@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { gsap, matches, REDUCE } from '../../lib/gsap';
+import { tocar } from '../../lib/som';
 
 // Gaveta de seleção do formulário, no lugar do <select> nativo (que o navegador desenha do jeito dele).
 // Botão com a linha de baixo, igual aos outros campos; a lista abre numa cortina, as opções sobem uma a uma.
@@ -49,11 +50,13 @@ const Gaveta = ({ label, name, options, value, onChange, required = false, place
   }, [aberta]);
 
   const abrir = () => {
+    tocar('abrir');
     setAtiva(Math.max(0, options.findIndex((o) => o.id === value)));
     setAberta(true);
   };
 
   const escolher = (i) => {
+    tocar('escolher');
     onChange(options[i].id);
     setAberta(false);
     botaoRef.current?.focus();
@@ -91,6 +94,7 @@ const Gaveta = ({ label, name, options, value, onChange, required = false, place
           ref={botaoRef}
           type="button"
           role="combobox"
+          data-som="nenhum"
           aria-haspopup="listbox"
           aria-expanded={aberta}
           aria-controls={`${id}-lista`}
@@ -138,6 +142,8 @@ const Gaveta = ({ label, name, options, value, onChange, required = false, place
                 id={`${id}-op-${i}`}
                 role="option"
                 aria-selected={marcada}
+                data-som="nenhum"
+                data-som-passar=""
                 onPointerEnter={() => setAtiva(i)}
                 onPointerDown={(e) => e.preventDefault()}
                 onClick={() => escolher(i)}

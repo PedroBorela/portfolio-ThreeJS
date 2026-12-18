@@ -18,6 +18,8 @@ import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 import Services from './pages/Services';
 import Intro from './components/brand/Intro';
+import { useSons } from './hooks/useSons';
+import { tocar } from './lib/som';
 
 const App = () => {
   const reduceMotion = useMediaQuery(REDUCE);
@@ -25,6 +27,7 @@ const App = () => {
   const rootRef = useRef(null);
   const pendingHash = useRef(null);
   const cortinaRef = useRef(null);
+  useSons();
   const path = resolveRoute(usePath());
 
   // Tela de carregamento com a assinatura da logo: uma vez por sessão e nunca com movimento reduzido.
@@ -120,6 +123,7 @@ const App = () => {
       // Troca de página com cortina: sobe cobrindo, a página troca por baixo e ela continua subindo
       gsap
         .timeline()
+        .add(() => tocar('pagina'))
         .set(cortina, { visibility: 'visible', yPercent: 100 })
         .to(cortina, { yPercent: 0, duration: 0.6, ease: 'expo.inOut' })
         .add(() => navigate(linkPath + url.hash))

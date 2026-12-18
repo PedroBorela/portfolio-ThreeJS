@@ -4,6 +4,7 @@ import { SERVICE_OPTIONS, EMAIL, INSTAGRAM, LINKEDIN, CONTATO, MARCA } from '../
 import { gsap, useGSAP, revelar, MOTION } from '../lib/gsap';
 import Cabeca from '../components/ui/Cabeca';
 import Gaveta from '../components/ui/Gaveta';
+import { tocar } from '../lib/som';
 import MagneticButton from '../components/ui/MagneticButton';
 import SectionTitle from '../components/ui/SectionTitle';
 import { Bordao } from '../components/brand/Logo';
@@ -90,6 +91,7 @@ const Contact = ({
       formRef.current.reset();
       setService('');
       setStatus('sent');
+      tocar('enviado');
       sentTimer.current = setTimeout(() => setStatus('idle'), 5000);
     };
 
@@ -137,6 +139,7 @@ const Contact = ({
     } catch (error) {
       console.warn('Falha ao enviar a mensagem:', error);
       setStatus('error');
+      tocar('erro');
     }
   };
 
