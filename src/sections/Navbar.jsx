@@ -198,10 +198,11 @@ const Navbar = ({ path }) => {
       <div
         ref={menuRef}
         id="mobile-menu"
+        data-lenis-prevent=""
         inert={!open}
         className="invisible fixed inset-x-0 top-0 z-[49] h-[100dvh] overflow-y-auto bg-pb-fundo px-gutter pb-[max(24px,env(safe-area-inset-bottom))] pt-24 [clip-path:inset(0%_0%_100%_0%)] nav:hidden"
       >
-        <div className="mx-auto flex min-h-full w-full max-w-site flex-col justify-between gap-10 wide:grid wide:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] wide:items-end wide:gap-16">
+        <div className="mx-auto flex min-h-full w-full max-w-site flex-col justify-between gap-8 wide:grid wide:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] wide:items-end wide:gap-16">
         <nav aria-label="Menu">
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
             {[...NAV, { name: 'Contato', href: '#contact' }].map((link, i) => (
@@ -212,11 +213,11 @@ const Navbar = ({ path }) => {
                   onMouseEnter={(e) => deslizar(e, true)}
                   onMouseLeave={(e) => deslizar(e, false)}
                   aria-current={link.href === path ? 'page' : undefined}
-                  className="group block py-3 wide:py-2"
+                  className="group block py-2"
                 >
                   <span data-menu-line="" className="flex items-baseline gap-4">
                     <span className="w-6 shrink-0 text-sm text-pb-apoio tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                    <span data-menu-nome="" className="font-display text-[clamp(34px,min(11vw,6.2dvh),64px)] font-extrabold leading-[1.05] tracking-[-0.04em] text-pb-texto wide:text-[clamp(56px,6vw,96px)]">
+                    <span data-menu-nome="" className="whitespace-nowrap font-display text-[clamp(30px,min(10.4vw,5.6dvh),64px)] font-extrabold leading-[1.05] tracking-[-0.04em] text-pb-texto wide:text-[clamp(56px,6vw,96px)]">
                       {link.name}
                     </span>
                   </span>
