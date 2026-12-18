@@ -46,9 +46,22 @@ const carregar = async (arq) => {
 // Primeiro gesto do visitante: cria o contexto e já baixa todos os sons.
 // No celular (iOS principalmente) só toque que termina libera áudio: touchend, pointerup ou click.
 // touchstart/pointerdown de dedo não contam, então o contexto nascia mudo e ficava assim.
-const destravar = () => {
+const silencio = () => {
+  // Tocar algo dentro do próprio gesto é o que o Safari/WebKit exige para soltar o áudio
+  const vazio = ctx.createBufferSource();
+  vazio.buffer = ctx.createBuffer(1, 1, 22050);
+  vazio.connect(ctx.destination);
+  vazio.start(0);
+};
+
+const destravar = (e) => {
+  // Dedo encostando (pointerdown de toque) não é gesto válido no iOS: espera o toque terminar
+  if (e?.type === 'pointerdown' && e.pointerType !== 'mouse') return;
   if (ctx) {
-    if (ctx.state !== 'running') ctx.resume().catch(() => {});
+    if (ctx.state !== 'running') {
+      silencio();
+      ctx.resume().catch(() => {});
+    }
     return;
   }
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -57,11 +70,7 @@ const destravar = () => {
   mestre = ctx.createGain();
   mestre.gain.value = 0.9;
   mestre.connect(ctx.destination);
-  // Um quadro de silêncio dentro do gesto: o Safari antigo só destrava assim
-  const vazio = ctx.createBufferSource();
-  vazio.buffer = ctx.createBuffer(1, 1, 22050);
-  vazio.connect(ctx.destination);
-  vazio.start(0);
+  silencio();
   if (ctx.state !== 'running') ctx.resume().catch(() => {});
   Object.values(MAPA).forEach(({ arq }) => [arq].flat().forEach(carregar));
 };
