@@ -145,7 +145,9 @@ const Projects = () => {
             start: 'top top',
             end: () => `+=${dist()}`,
             pin: true,
-            scrub: 0.5,
+            // Sem atraso próprio (o Lenis já suaviza): com atraso, a trilha seguia andando
+            // depois do último evento de rolagem e as cortinas paravam a 1% de fechar.
+            scrub: true,
             invalidateOnRefresh: true,
           },
         });
@@ -183,7 +185,14 @@ const Projects = () => {
                 },
               },
             );
-            // Cortina: a imagem abre da direita para a esquerda conforme chega
+            // Cortina: a imagem abre da direita para a esquerda conforme chega.
+            // Termina com o card a 50% da tela, ou onde ele parar, se a trilha acabar antes
+            // (o último card para mais à direita em telas largas e baixas).
+            const fimCortina = () => {
+              const naTrilha = card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+              const paradaFinal = ((naTrilha - dist()) / window.innerWidth) * 100;
+              return `left ${Math.max(50, paradaFinal + 1)}%`;
+            };
             if (i > 0) {
               gsap.fromTo(
                 img,
@@ -195,8 +204,9 @@ const Projects = () => {
                     trigger: card,
                     containerAnimation: horizontal,
                     start: 'left 105%',
-                    end: 'left 50%',
+                    end: fimCortina,
                     scrub: true,
+                    invalidateOnRefresh: true,
                   },
                 },
               );
