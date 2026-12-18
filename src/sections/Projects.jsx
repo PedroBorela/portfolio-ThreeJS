@@ -148,7 +148,7 @@ const Projects = () => {
                   },
                 )
                 .fromTo(
-                  img.querySelector("img"),
+                  img.querySelector("[data-shot]"),
                   { scale: 1.25 },
                   { scale: 1, duration: 1.6, ease: "expo.out" },
                   0.1,
