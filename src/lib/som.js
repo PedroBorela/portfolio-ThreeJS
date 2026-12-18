@@ -7,9 +7,9 @@ const CHAVE = 'pb-som';
 
 // nome de uso → arquivo e volume (discretos: o som acompanha, não chama atenção)
 const MAPA = {
-  passar: { arq: 'select', vol: 0.12 }, // hover em link, linha e card
+  passar: { arq: 'select', vol: 0.16 }, // hover em link, linha e card
   clique: { arq: 'button_3', vol: 0.35 }, // botões e links
-  tema: { arq: 'switch', vol: 0.4 },
+  tema: { arq: 'switch', vol: 0.6 },
   abrir: { arq: 'open_ui', vol: 0.3 }, // menu e gaveta abrindo
   fechar: { arq: 'ripple_textures_2', vol: 0.22 },
   escolher: { arq: 'crispy_click', vol: 0.35 }, // opção da gaveta
