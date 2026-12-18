@@ -10,7 +10,7 @@ const parseLinha = (linha) => {
   return m ? { texto: m[1], marca: true } : { texto: linha, marca: false };
 };
 
-const Hero = ({ revealed, logoPronta = false }) => {
+const Hero = ({ revealed, logoPronta = false, logoEscondida = false }) => {
   const rootRef = useRef(null);
   const introRef = useRef(null);
 
@@ -49,6 +49,7 @@ const Hero = ({ revealed, logoPronta = false }) => {
       <LogoAnimada
         play={revealed}
         pronta={logoPronta}
+        escondida={logoEscondida}
         className="pointer-events-none absolute right-[-22vw] top-[64px] h-[78vw] w-[78vw] wide:right-[-12vw] wide:top-1/2 wide:h-[min(90vh,56vw)] wide:w-[min(90vh,56vw)] wide:-translate-y-[46%]"
       />
 

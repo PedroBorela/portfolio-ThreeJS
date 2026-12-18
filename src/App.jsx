@@ -4,7 +4,6 @@ import { ROUTES, navigate, resolveRoute, usePath } from './lib/router';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { LenisContext, useLenis, scrollToTarget } from './hooks/useLenis';
 import Cursor from './components/ui/Cursor';
-import Background from './components/ui/Background';
 import Navbar from './sections/Navbar';
 import Hero from './sections/Hero';
 import MarqueeBand from './sections/MarqueeBand';
@@ -125,16 +124,15 @@ const App = () => {
   return (
     <LenisContext.Provider value={lenis}>
       <div ref={rootRef} onClick={onLinkClick} className="relative min-h-screen overflow-x-clip bg-pb-fundo text-pb-apoio">
-        {intro && <Intro onDone={fimIntro} />}
+        {intro && <Intro onDone={fimIntro} onCortina={() => setRevealed(true)} />}
         {finePointer && !reduceMotion && <Cursor />}
-        <Background />
         <Navbar path={path} />
         <main className="relative z-[1]">
           {path === ROUTES.services ? (
             <Services revealed={revealed} />
           ) : (
             <>
-              <Hero revealed={revealed} logoPronta={introTocou.current} />
+              <Hero revealed={revealed} logoPronta={introTocou.current} logoEscondida={intro} />
               <MarqueeBand />
               <Crenca />
               <Dor />

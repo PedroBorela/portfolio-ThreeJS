@@ -6,7 +6,7 @@ import { tracarLogo, logoPronta, logoVazia, luzContinua } from './logoMotion';
 // Estrela grande do topo: a "Órbita com traço" aprovada (porte do artifact), depois uma luz verde
 // percorrendo o contorno.
 // `pronta`: a tela de carregamento já desenhou a logo, então aqui ela já entra desenhada.
-const LogoAnimada = ({ play, pronta = false, className = '' }) => {
+const LogoAnimada = ({ play, pronta = false, escondida = false, className = '' }) => {
   const rootRef = useRef(null);
   const svgRef = useRef(null);
   const startRef = useRef(null);
@@ -61,7 +61,7 @@ const LogoAnimada = ({ play, pronta = false, className = '' }) => {
   }, [play]);
 
   return (
-    <div ref={rootRef} className={className} aria-hidden="true">
+    <div ref={rootRef} data-hero-logo="" className={className} style={{ visibility: escondida ? 'hidden' : undefined }} aria-hidden="true">
       <LogoDesenho ref={svgRef} luz className="relative h-full w-full text-pb-texto" />
     </div>
   );

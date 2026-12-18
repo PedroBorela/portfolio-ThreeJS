@@ -57,13 +57,12 @@ export function logoVazia(gsap, svg) {
   });
 }
 
-// "Órbita com traço", igual ao artifact: traco() + orbit() + pulse(). Coloca tudo em `tl` a partir de `t0`.
-export function tracarLogo(gsap, tl, svg, t0 = 0) {
+// traco() do artifact: as duas canetas desenham o contorno, a estrela preenche e o traço some.
+// `ritmo` acelera (2 = metade do tempo) sem mudar a forma do movimento.
+export function tracarEstrela(gsap, tl, svg, t0 = 0, ritmo = 1) {
   const r = partes(svg);
-  r.clip.setAttribute('d', CHEIO);
   gsap.set(r.sf, { opacity: 0 });
   gsap.set(r.lines, { opacity: 1 });
-
   const p = { d: 0 };
   const L = r.lines.map((l) => l.getTotalLength());
   const upd = () =>
@@ -73,16 +72,30 @@ export function tracarLogo(gsap, tl, svg, t0 = 0) {
       gsap.set(r.pens[i], { x: pt.x, y: pt.y, opacity: p.d > 0 && p.d < 1 ? 1 : 0 });
     });
   upd();
+  const k = 1 / ritmo;
+  tl.to(p, { d: 1, duration: 1.15 * k, ease: 'power3.inOut', onUpdate: upd }, t0)
+    .to(r.sf, { opacity: 1, duration: 0.65 * k, ease: 'power2.out' }, t0 + 0.85 * k)
+    .to(r.lines, { opacity: 0, duration: 0.4 * k }, t0 + 1.5 * k);
+  return t0 + 1.9 * k;
+}
 
-  tl.to(p, { d: 1, duration: 1.15, ease: 'power3.inOut', onUpdate: upd }, t0)
-    .to(r.sf, { opacity: 1, duration: 0.65, ease: 'power2.out' }, t0 + 0.85)
-    .to(r.lines, { opacity: 0, duration: 0.4 }, t0 + 1.5);
+// Recorte da órbita em `p` (0 = nada, 1 = inteira): a mesma fatia de elipse do orbit() do artifact.
+export function orbitaEm(svg, p) {
+  const clip = svg.querySelector('[data-orb-clip]');
+  if (p >= 1) clip.setAttribute('d', CHEIO);
+  else if (p <= 0) clip.setAttribute('d', 'M0,0Z');
+  else clip.setAttribute('d', wedge(P1 + (P2 - P1) * p));
+}
+
+// "Órbita com traço", igual ao artifact: traco() + orbit() + pulse(). Coloca tudo em `tl` a partir de `t0`.
+export function tracarLogo(gsap, tl, svg, t0 = 0) {
+  const r = partes(svg);
+  tracarEstrela(gsap, tl, svg, t0);
 
   // orbit()
-  const o = { deg: P1 };
-  const f = () => r.clip.setAttribute('d', o.deg <= P1 ? 'M0,0Z' : wedge(o.deg));
-  f();
-  tl.to(o, { deg: P2, duration: 1.05, ease: 'power3.inOut', onUpdate: f }, t0 + 1.35);
+  const o = { p: 0 };
+  orbitaEm(svg, 0);
+  tl.to(o, { p: 1, duration: 1.05, ease: 'power3.inOut', onUpdate: () => orbitaEm(svg, o.p) }, t0 + 1.35);
 
   // pulse()
   tl.to(

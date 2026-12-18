@@ -1,41 +1,48 @@
 import { useEffect, useRef } from 'react';
 import { gsap, useGSAP } from '../../lib/gsap';
-import { STAR, ORBIT } from './logoPaths';
-import { PEDACOS, tracarLogo } from './logoMotion';
+import { MARCA, HERO } from '../../constants/portfolio';
+import LogoDesenho from './LogoDesenho';
+import { tracarEstrela, orbitaEm, logoVazia } from './logoMotion';
 
-// Tela de carregamento: a "Assinatura com traço" aprovada (porte do artifact, mesmo quadro 1920×1080,
-// mesmas posições e tempos), com o glitch do nome que entrou no vídeo aprovado. Clique ou tecla pula.
+// Tela de carregamento (~2,5 s). Reaproveita a animação aprovada da logo:
+// - as canetas desenham a estrela (traco() do artifact, acelerado);
+// - a órbita é a barra de progresso: a fatia de elipse avança junto com o contador 000→100,
+//   que segue o carregamento real (fontes, inclusive a Gorgias, e a página);
+// - no 100 o nome é digitado com o cursor verde, um glitch curto, e a cortina sobe
+//   enquanto a estrela voa até o lugar dela no topo.
 const NOME = 'pedroborela';
 const TUDO = `${NOME}.dev`;
 const SUJO = '#&0<$A%@!?*/';
+const MIN = 1.2; // nunca some rápido demais
+const MAX = 2.6; // nem segura o visitante
 
-const Intro = ({ onDone }) => {
+const pronto = () =>
+  Promise.all([
+    document.fonts?.ready ?? Promise.resolve(),
+    document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => window.addEventListener('load', r, { once: true })),
+  ]);
+
+const Intro = ({ onDone, onCortina }) => {
   const rootRef = useRef(null);
-  const tlRef = useRef(null);
-  const doneRef = useRef(false);
-
-  const sair = () => {
-    if (doneRef.current) return;
-    doneRef.current = true;
-    tlRef.current?.kill();
-    gsap.to(rootRef.current, {
-      opacity: 0,
-      duration: 0.5,
-      ease: 'power2.inOut',
-      onComplete: onDone,
-    });
-  };
+  const saidaRef = useRef(null);
 
   useGSAP(
     () => {
       const root = rootRef.current;
-      const logo = root.querySelector('[data-logo]');
-      const svgLogo = root.querySelector('[data-logo-svg]');
+      const svg = root.querySelector('[data-intro-logo] svg');
+      const logoBox = root.querySelector('[data-intro-logo]');
+      const nomeBox = root.querySelector('[data-nome]');
       const m = root.querySelector('[data-m]');
       const d = root.querySelector('[data-d]');
-      const c = root.querySelector('[data-c]');
-      const txt = root.querySelector('[data-txt]');
+      const cursor = root.querySelector('[data-c]');
       const fantasmas = root.querySelectorAll('[data-fantasma]');
+      const numero = root.querySelector('[data-numero]');
+      const barra = root.querySelector('[data-barra]');
+      const cortina = root.querySelector('[data-cortina]');
+      const rodape = root.querySelectorAll('[data-rodape]');
+
+      logoVazia(gsap, svg);
+      orbitaEm(svg, 0);
 
       const escrever = (s) => {
         m.textContent = s.slice(0, NOME.length);
@@ -45,141 +52,192 @@ const Intro = ({ onDone }) => {
         });
       };
       escrever('');
-      gsap.set(txt, { opacity: 0 });
 
-      const tl = gsap.timeline({ onComplete: sair });
-      tlRef.current = tl;
-      tracarLogo(gsap, tl, svgLogo, 0);
+      // Largura final do nome, para o bloco abrir junto com a digitação (a logo vai sendo empurrada)
+      escrever(TUDO);
+      const larguraNome = nomeBox.scrollWidth;
+      escrever('');
+      gsap.set(nomeBox, { width: 0 });
 
-      const t = { k: 0 };
-      tl.to(logo, { attr: { transform: 'translate(473 540) scale(.43)' }, duration: 0.7, ease: 'power3.inOut' }, 3.0)
-        .set(txt, { opacity: 1 }, 3.65)
-        .to(t, { k: TUDO.length, duration: 1.1, ease: 'none', onUpdate: () => escrever(TUDO.slice(0, Math.round(t.k))) }, 3.65)
-        .to(c, { opacity: 0, repeat: 1, yoyo: true, duration: 0.2, ease: 'steps(1)' }, 4.8);
+      const prog = { v: 0 };
+      const pintar = () => {
+        numero.textContent = String(Math.round(prog.v * 100)).padStart(3, '0');
+        gsap.set(barra, { scaleX: prog.v });
+        orbitaEm(svg, prog.v);
+      };
+      pintar();
 
-      // Glitch: letras trocadas e o nome em vermelho/ciano deslocados, por 0,4 s
-      const g = { v: 0 };
-      tl.to(
-        g,
-        {
-          v: 1,
-          duration: 0.42,
-          ease: 'none',
-          onUpdate: () => {
-            const forte = Math.sin(g.v * Math.PI);
-            const s = TUDO.split('')
-              .map((ch) => (Math.random() < forte * 0.45 ? SUJO[Math.floor(Math.random() * SUJO.length)] : ch))
-              .join('');
-            m.textContent = s.slice(0, NOME.length);
-            d.textContent = s.slice(NOME.length);
-            const dx = (Math.random() - 0.5) * 22 * forte;
-            fantasmas.forEach((f, i) => {
-              f.setAttribute('opacity', String(0.75 * forte));
-              f.setAttribute('transform', `translate(${i === 0 ? dx : -dx} ${(Math.random() - 0.5) * 6 * forte})`);
+      const tl = gsap.timeline();
+      gsap.set(rodape, { yPercent: 110 });
+      tl.to(rodape, { yPercent: 0, duration: 0.7, ease: 'expo.out', stagger: 0.05 }, 0);
+      tracarEstrela(gsap, tl, svg, 0.05, 1.6);
+      // Até 90% num ritmo que desacelera; os últimos 10% só quando a página estiver pronta
+      tl.to(prog, { v: 0.9, duration: MIN, ease: 'power2.out', onUpdate: pintar }, 0.1)
+        // esperando a página: continua andando devagar, nunca para no lugar
+        .to(prog, { v: 0.99, duration: 3, ease: 'power1.out', onUpdate: pintar }, 0.1 + MIN);
+
+      let saiu = false;
+      const sair = (rapido = false) => {
+        if (saiu) return;
+        saiu = true;
+        tl.kill();
+        const s = gsap.timeline({ onComplete: onDone });
+        saidaRef.current = s;
+        if (rapido) s.timeScale(2.2);
+        gsap.set(svg.querySelector('[data-sf]'), { opacity: 1 });
+        gsap.set(svg.querySelectorAll('[data-ln] path, [data-pen]'), { opacity: 0 });
+
+        s.to(prog, { v: 1, duration: 0.22, ease: 'power2.inOut', onUpdate: pintar }, 0)
+          .to(rodape, { yPercent: -110, duration: 0.45, ease: 'expo.in', stagger: 0.04 }, 0.22)
+          .to(root.querySelector('[data-trilho]'), { scaleX: 0, transformOrigin: 'right center', duration: 0.5, ease: 'expo.in' }, 0.25);
+
+        // Nome digitado (o bloco abre na mesma medida)
+        const t = { k: 0 };
+        s.set(cursor, { opacity: 1 }, 0.22)
+          .to(t, { k: TUDO.length, duration: 0.38, ease: 'none', onUpdate: () => escrever(TUDO.slice(0, Math.round(t.k))) }, 0.22)
+          .to(nomeBox, { width: larguraNome, duration: 0.38, ease: 'none' }, 0.22);
+
+        // Glitch curto
+        const g = { v: 0 };
+        s.to(
+          g,
+          {
+            v: 1,
+            duration: 0.22,
+            ease: 'none',
+            onUpdate: () => {
+              const forte = Math.sin(g.v * Math.PI);
+              const txt = TUDO.split('')
+                .map((ch) => (Math.random() < forte * 0.45 ? SUJO[Math.floor(Math.random() * SUJO.length)] : ch))
+                .join('');
+              m.textContent = txt.slice(0, NOME.length);
+              d.textContent = txt.slice(NOME.length);
+              const dx = (Math.random() - 0.5) * 14 * forte;
+              fantasmas.forEach((f, i) => {
+                f.style.opacity = String(0.8 * forte);
+                f.style.transform = `translate(${i === 0 ? dx : -dx}px, ${(Math.random() - 0.5) * 4 * forte}px)`;
+              });
+            },
+            onComplete: () => {
+              escrever(TUDO);
+              fantasmas.forEach((f) => {
+                f.style.opacity = '0';
+              });
+            },
+          },
+          0.62,
+        ).set(cursor, { opacity: 0 }, 0.84);
+
+        // Cortina sobe e a estrela voa até o lugar dela no topo
+        s.addLabel('voo', 0.86)
+          .to(nomeBox, { yPercent: -120, opacity: 0, duration: 0.45, ease: 'power3.in' }, 'voo')
+          .to(cortina, { yPercent: -100, duration: 0.95, ease: 'expo.inOut' }, 'voo+=0.1')
+          .add(() => onCortina?.(), 'voo+=0.45')
+          .add(() => {
+            const alvo = document.querySelector('[data-hero-logo] svg');
+            if (!alvo) {
+              gsap.to(logoBox, { opacity: 0, duration: 0.4 });
+              return;
+            }
+            const a = logoBox.getBoundingClientRect();
+            const b = alvo.getBoundingClientRect();
+            gsap.to(logoBox, {
+              x: b.left + b.width / 2 - (a.left + a.width / 2),
+              y: b.top + b.height / 2 - (a.top + a.height / 2),
+              scale: b.width / a.width,
+              duration: 0.95,
+              ease: 'expo.inOut',
             });
-          },
-          onComplete: () => {
-            escrever(TUDO);
-            fantasmas.forEach((f) => f.setAttribute('opacity', '0'));
-          },
-        },
-        5.25,
-      ).to({}, { duration: 0.55 });
+          }, 'voo+=0.1')
+          .to({}, { duration: 0.95 }, 'voo+=0.1');
+      };
+
+      const inicio = performance.now();
+      let encerrado = false;
+      pronto().then(() => {
+        if (encerrado) return;
+        const falta = Math.max(0, MIN + 0.1 - (performance.now() - inicio) / 1000);
+        gsap.delayedCall(falta, () => sair());
+      });
+      const teto = gsap.delayedCall(MAX, () => sair());
+
+      root.addEventListener('click', () => sair(true));
+      const tecla = (e) => {
+        if (['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(e.key)) return;
+        sair(true);
+      };
+      window.addEventListener('keydown', tecla);
+
+      return () => {
+        encerrado = true;
+        teto.kill();
+        saidaRef.current?.kill();
+        window.removeEventListener('keydown', tecla);
+      };
     },
     { scope: rootRef },
   );
 
-  useEffect(() => {
-    const pular = (e) => {
-      if (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(e.key)) return;
-      sair();
-    };
-    window.addEventListener('keydown', pular);
-    return () => window.removeEventListener('keydown', pular);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  useEffect(() => () => saidaRef.current?.kill(), []);
 
   return (
-    <div
-      ref={rootRef}
-      onClick={sair}
-      className="fixed inset-0 z-[100] grid cursor-pointer place-items-center bg-pb-fundo text-pb-texto"
-      role="presentation"
-    >
-      {/* mesmo sistema de coordenadas 1920×1080 do original, enquadrado só na área usada (logo + nome) */}
-      <svg viewBox="220 280 1580 520" className="h-auto w-[min(92vw,1180px)]" aria-hidden="true">
-        <g data-logo="" transform="translate(960 540) scale(.43)">
-          {/* o svg interno reusa a mesma estrutura do LogoDesenho, desenhado no mesmo sistema de coordenadas */}
-          <LogoInterna />
-        </g>
-        <g data-txt="" fontFamily="Sora, Inter, sans-serif" fontWeight="800" fontSize="110" letterSpacing="-2">
-          <text data-fantasma="" x="733" y="580" fill="#ff2a6d" opacity="0" />
-          <text data-fantasma="" x="733" y="580" fill="#22d3ee" opacity="0" />
-          <text x="733" y="580" fill="currentColor">
-            <tspan data-m="" />
-            <tspan data-d="" fill="rgb(var(--pb-verde))" />
-            <tspan data-c="" fill="#8CE63C">
-              |
-            </tspan>
-          </text>
-        </g>
-      </svg>
+    <div ref={rootRef} className="fixed inset-0 z-[100] cursor-pointer" role="presentation">
+      <div data-cortina="" className="absolute inset-0 bg-pb-fundo" />
+
+      <div className="absolute inset-0 flex items-center justify-center px-gutter text-pb-texto">
+        <div className="flex items-center gap-[clamp(14px,2vw,28px)]">
+          <div data-intro-logo="" className="relative h-[clamp(120px,18vw,220px)] w-[clamp(120px,18vw,220px)] shrink-0">
+            <LogoDesenho className="h-full w-full" />
+          </div>
+          <div
+            data-nome=""
+            className="relative overflow-hidden whitespace-nowrap font-display text-[clamp(30px,5.4vw,76px)] font-extrabold leading-none tracking-[-0.03em]"
+          >
+            <span data-fantasma="" aria-hidden="true" className="absolute left-0 top-0 text-[#ff2a6d] opacity-0" />
+            <span data-fantasma="" aria-hidden="true" className="absolute left-0 top-0 text-[#22d3ee] opacity-0" />
+            <span className="relative">
+              <span data-m="" />
+              <span data-d="" className="text-pb-verde" />
+              <span data-c="" className="text-pb-slime opacity-0">
+                |
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Rodapé: contador grande à esquerda, frase e lugar à direita, linha fina de progresso */}
+      <div className="absolute inset-x-0 bottom-0 px-gutter pb-[clamp(20px,3vw,36px)] text-pb-texto">
+        <div className="mx-auto flex w-full max-w-site items-end justify-between gap-6">
+          <div className="overflow-hidden">
+            <span
+              data-rodape=""
+              data-numero=""
+              className="block font-display text-[clamp(64px,12vw,168px)] font-extrabold leading-[0.85] tracking-[-0.05em] [font-variant-numeric:tabular-nums]"
+            >
+              000
+            </span>
+          </div>
+          <div className="hidden text-right sm:block">
+            <span className="block overflow-hidden">
+              <span data-rodape="" className="block text-[15px] font-bold">
+                {MARCA.bandeira}
+              </span>
+            </span>
+            <span className="block overflow-hidden">
+              <span data-rodape="" className="block text-[15px] text-pb-apoio">
+                {HERO.lugar}
+              </span>
+            </span>
+          </div>
+        </div>
+        <div data-trilho="" className="mx-auto mt-[clamp(14px,2vw,22px)] h-px w-full max-w-site bg-pb-linha">
+          <div data-barra="" className="h-full origin-left scale-x-0 bg-pb-texto" />
+        </div>
+      </div>
       <span className="sr-only">Carregando pedroborela.dev</span>
     </div>
   );
 };
 
 export default Intro;
-
-// Mesmas camadas do LogoDesenho, mas como <g> dentro do quadro 1920×1080 (como no artifact).
-function LogoInterna() {
-  return (
-    <g data-logo-svg="">
-      <defs>
-        <clipPath id="intro-o">
-          <path data-orb-clip="" d="M0,0Z" />
-        </clipPath>
-        <radialGradient id="intro-g">
-          <stop offset="0" stopColor="#8CE63C" stopOpacity=".9" />
-          <stop offset="1" stopColor="#8CE63C" stopOpacity="0" />
-        </radialGradient>
-        <filter id="intro-b" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="6" />
-        </filter>
-      </defs>
-      <g data-pl="">
-        {PEDACOS.map((d, i) => (
-          <path
-            key={`l${i}`}
-            data-luz={i}
-            d={d}
-            fill="none"
-            stroke="#8CE63C"
-            strokeWidth="22"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            pathLength="1"
-            strokeDasharray="0.07 0.93"
-            filter="url(#intro-b)"
-            opacity="0"
-          />
-        ))}
-        <path data-sf="" fill="currentColor" fillRule="evenodd" d={STAR} opacity="0" />
-        <g data-ln="">
-          {PEDACOS.map((d, i) => (
-            <path key={i} d={d} fill="none" stroke="currentColor" strokeWidth="9" strokeLinejoin="round" opacity="0" />
-          ))}
-        </g>
-        {PEDACOS.map((_, i) => (
-          <g key={i} data-pen="" opacity="0">
-            <circle r="70" fill="url(#intro-g)" />
-            <circle r="13" fill="#F2FFE6" />
-          </g>
-        ))}
-        <g clipPath="url(#intro-o)">
-          <path fill="#8CE63C" d={ORBIT} />
-        </g>
-      </g>
-    </g>
-  );
-}
