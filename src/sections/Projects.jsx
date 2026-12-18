@@ -39,14 +39,19 @@ const ProjectCard = ({ project, index }) => {
           <img src="/assets/arrow-up.png" alt="" className="icone mr-1.5 h-2.5 w-2.5 opacity-60" />
         </div>
         <div className="relative aspect-[1600/949] overflow-hidden rounded-md bg-pb-fundo">
-          <img
-            data-shot=""
-            src={project.img}
-            alt={`Página inicial do site ${project.title}`}
-            loading={index < 2 ? 'eager' : 'lazy'}
-            decoding="async"
-            className="absolute -left-[6%] top-0 h-full w-[112%] max-w-none object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-          />
+          {/* O zoom do hover fica neste invólucro; a imagem de dentro é movida só pelo GSAP */}
+          <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+            <img
+              data-shot=""
+              src={project.img}
+              alt={`Página inicial do site ${project.title}`}
+              width="1600"
+              height="949"
+              loading={index < 3 ? 'eager' : 'lazy'}
+              decoding="async"
+              className="absolute -left-[6%] top-0 h-full w-[112%] max-w-none object-cover object-top"
+            />
+          </div>
         </div>
       </a>
 
@@ -138,9 +143,8 @@ const Projects = () => {
             start: 'top top',
             end: () => `+=${dist()}`,
             pin: true,
-            scrub: 1,
+            scrub: 0.5,
             invalidateOnRefresh: true,
-            anticipatePin: 1,
           },
         });
         gsap.fromTo(

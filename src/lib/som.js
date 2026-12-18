@@ -7,7 +7,7 @@ const CHAVE = 'pb-som';
 
 // nome de uso → arquivo e volume (discretos: o som acompanha, não chama atenção)
 const MAPA = {
-  passar: { arq: 'select', vol: 0.16 }, // hover em link, linha e card
+  passar: { arq: ['select', 'button_1', 'button_2'], vol: 0.16 }, // hover: alterna entre três toques
   clique: { arq: 'button_3', vol: 0.35 }, // botões e links
   tema: { arq: 'switch', vol: 0.6 },
   abrir: { arq: 'open_ui', vol: 0.3 }, // menu e gaveta abrindo
@@ -18,6 +18,7 @@ const MAPA = {
   erro: { arq: 'negative_glitch_1', vol: 0.3 },
   pop: { arq: 'ui_pop', vol: 0.25 },
   ligar: { arq: 'digital_click', vol: 0.3 }, // o próprio botão de som
+  passo: { arq: 'chime', vol: 0.28 }, // cada passo do processo acendendo
 };
 
 let ctx = null;
@@ -54,14 +55,19 @@ const destravar = () => {
   mestre = ctx.createGain();
   mestre.gain.value = 0.9;
   mestre.connect(ctx.destination);
-  Object.values(MAPA).forEach(({ arq }) => carregar(arq));
+  Object.values(MAPA).forEach(({ arq }) => [arq].flat().forEach(carregar));
 };
 
 if (typeof window !== 'undefined') {
   ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => window.addEventListener(ev, destravar, { capture: true, passive: true }));
 }
 
-export async function tocar(nome, { forcar = false } = {}) {
+// Hover: cada passada usa o próximo toque da lista, numa altura um pouco diferente,
+// para a mesma lista de links não soar sempre igual
+const ALTURAS = [1, 1.12, 0.94, 1.19, 1.06];
+let giro = 0;
+
+export async function tocar(nome, { forcar = false, taxa } = {}) {
   if ((!ativo && !forcar) || !ctx || ctx.state !== 'running') return;
   const item = MAPA[nome];
   if (!item) return;
@@ -69,12 +75,20 @@ export async function tocar(nome, { forcar = false } = {}) {
   const agora = performance.now();
   if (ultimos[nome] && agora - ultimos[nome] < 70) return;
   ultimos[nome] = agora;
-  const buf = await carregar(item.arq);
+  let arq = item.arq;
+  let rate = taxa || 1;
+  if (Array.isArray(arq)) {
+    arq = arq[giro % arq.length];
+    if (!taxa) rate = ALTURAS[giro % ALTURAS.length];
+    giro += 1;
+  }
+  const buf = await carregar(arq);
   if (!buf) return;
   const fonte = ctx.createBufferSource();
   const ganho = ctx.createGain();
   ganho.gain.value = item.vol;
   fonte.buffer = buf;
+  fonte.playbackRate.value = rate;
   fonte.connect(ganho).connect(mestre);
   fonte.start();
 }

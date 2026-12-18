@@ -83,6 +83,7 @@ const Oferta = () => {
             {OFERTA.cresce.map((item, i) => (
               <li
                 key={item.titulo}
+                data-som-passar=""
                 onMouseEnter={(e) => passar(e, true)}
                 onMouseLeave={(e) => passar(e, false)}
                 className="relative overflow-hidden border-b border-pb-linha"
