@@ -18,6 +18,7 @@ import About from './sections/About';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 import Services from './pages/Services';
+import Intro from './components/brand/Intro';
 
 const App = () => {
   const reduceMotion = useMediaQuery(REDUCE);
@@ -26,15 +27,42 @@ const App = () => {
   const pendingHash = useRef(null);
   const path = resolveRoute(usePath());
 
-  // Sem tela de carregamento: o topo anima assim que a página monta.
-  // Com prefers-reduced-motion não há Lenis nem cursor customizado.
+  // Tela de carregamento com a assinatura da logo: uma vez por sessão e nunca com movimento reduzido.
+  // Quando ela roda, a estrela do topo já entra desenhada; sem ela, o topo desenha a estrela.
+  const [intro, setIntro] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    if (window.matchMedia(REDUCE).matches) return false;
+    try {
+      return sessionStorage.getItem('pb-intro') !== '1';
+    } catch {
+      return true;
+    }
+  });
+  const introTocou = useRef(intro);
   const [revealed, setRevealed] = useState(false);
   const lenis = useLenis(!reduceMotion);
 
   useEffect(() => {
+    const html = document.documentElement;
+    if (intro) {
+      lenis?.stop();
+      html.style.overflow = 'hidden';
+      return undefined;
+    }
+    html.style.overflow = '';
+    lenis?.start();
     const raf = requestAnimationFrame(() => setRevealed(true));
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [intro, lenis]);
+
+  const fimIntro = () => {
+    try {
+      sessionStorage.setItem('pb-intro', '1');
+    } catch {
+      /* navegação privada: só não lembra */
+    }
+    setIntro(false);
+  };
 
   // Recalcula o ScrollTrigger depois de fontes e imagens
   useEffect(() => {
@@ -97,6 +125,7 @@ const App = () => {
   return (
     <LenisContext.Provider value={lenis}>
       <div ref={rootRef} onClick={onLinkClick} className="relative min-h-screen overflow-x-clip bg-pb-fundo text-pb-apoio">
+        {intro && <Intro onDone={fimIntro} />}
         {finePointer && !reduceMotion && <Cursor />}
         <Background />
         <Navbar path={path} />
@@ -105,7 +134,7 @@ const App = () => {
             <Services revealed={revealed} />
           ) : (
             <>
-              <Hero revealed={revealed} />
+              <Hero revealed={revealed} logoPronta={introTocou.current} />
               <MarqueeBand />
               <Crenca />
               <Dor />

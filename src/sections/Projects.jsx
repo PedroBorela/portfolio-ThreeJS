@@ -26,7 +26,7 @@ const ProjectCard = ({ project, index }) => {
           <span className="flex min-w-0 flex-1 justify-center">
             <span className="truncate rounded-full bg-pb-fundo px-3.5 py-[5px] text-xs text-pb-apoio">{project.domain}</span>
           </span>
-          <img src="/assets/arrow-up.png" alt="" className="mr-1.5 h-2.5 w-2.5 opacity-60 brightness-0" />
+          <img src="/assets/arrow-up.png" alt="" className="icone mr-1.5 h-2.5 w-2.5 opacity-60" />
         </div>
         <div className="relative aspect-[1600/949] overflow-hidden rounded-md bg-pb-fundo">
           <img
@@ -56,7 +56,7 @@ const ProjectCard = ({ project, index }) => {
           className="flex items-center gap-2 whitespace-nowrap text-[15px] font-bold text-pb-texto transition-colors hover:text-pb-verde"
         >
           {CASES.verProjeto}<span className="sr-only"> {project.title}</span>
-          <img src="/assets/arrow-up.png" alt="" className="h-3 w-3 brightness-0" />
+          <img src="/assets/arrow-up.png" alt="" className="icone h-3 w-3" />
         </a>
       </div>
     </article>

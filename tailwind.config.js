@@ -15,18 +15,22 @@ export default {
         sans: ['Inter', 'sans-serif'],
         destaque: ['gorgias', 'Sora', 'serif'],
       },
+      // Cada cor lê a variável do tema (index.css): claro é o padrão do kit, escuro é a alternativa.
       colors: {
         pb: {
-          fundo: '#F5F7F2', // fundo padrão, claro
-          superficie: '#FFFFFF', // cartões
-          texto: '#101411', // texto principal, estrela
-          apoio: '#4B544D', // texto secundário
-          linha: '#DCE2D8', // divisórias e contornos
-          sombra: '#E3E8DF', // estrela grande ao fundo
-          slime: '#8CE63C', // órbita, marca-texto, botão. Nunca letra sobre o claro
-          verde: '#1C7A33', // palavra-chave no texto, ".dev"
-          grafite: '#1F2321', // só tecnologia (bastidor)
-          azul: '#2F5BEA', // só contato e cliente
+          fundo: 'rgb(var(--pb-fundo) / <alpha-value>)',
+          superficie: 'rgb(var(--pb-superficie) / <alpha-value>)',
+          texto: 'rgb(var(--pb-texto) / <alpha-value>)',
+          apoio: 'rgb(var(--pb-apoio) / <alpha-value>)',
+          linha: 'rgb(var(--pb-linha) / <alpha-value>)',
+          sombra: 'rgb(var(--pb-sombra) / <alpha-value>)',
+          slime: 'rgb(var(--pb-slime) / <alpha-value>)',
+          verde: 'rgb(var(--pb-verde) / <alpha-value>)',
+          grafite: 'rgb(var(--pb-grafite) / <alpha-value>)',
+          azul: 'rgb(var(--pb-azul) / <alpha-value>)',
+          contraste: 'rgb(var(--pb-contraste) / <alpha-value>)',
+          sobre: 'rgb(var(--pb-sobre) / <alpha-value>)',
+          inv: 'rgb(var(--pb-inv) / <alpha-value>)',
         },
       },
       spacing: {

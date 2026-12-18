@@ -42,6 +42,7 @@ const OtherProjects = () => {
       rotate: 45,
       scale: 1.12,
       backgroundColor: '#8CE63C',
+      color: '#101411',
       duration: 0.9,
       ease: 'elastic.out(1,0.4)',
       overwrite: 'auto',
@@ -51,12 +52,13 @@ const OtherProjects = () => {
 
   const leave = contextSafe((e) => {
     const row = e.currentTarget;
+    gsap.set(row.querySelector('[data-row-arrow]'), { clearProps: 'color' });
     gsap.to(previewRef.current, { scale: 0.6, opacity: 0, duration: 0.4, ease: 'power3.out', overwrite: 'auto' });
     gsap.to(row.querySelector('[data-row-title]'), { x: 0, duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
     gsap.to(row.querySelector('[data-row-arrow]'), {
       rotate: 0,
       scale: 1,
-      backgroundColor: 'rgba(16,20,17,0)',
+      backgroundColor: 'rgba(0,0,0,0)',
       duration: 0.9,
       ease: 'elastic.out(1,0.4)',
       overwrite: 'auto',
@@ -97,7 +99,7 @@ const OtherProjects = () => {
               data-fade=""
               onMouseEnter={(e) => enter(e, project.img)}
               onMouseLeave={leave}
-              className="relative grid grid-cols-[32px_minmax(0,1fr)_48px] items-center gap-6 overflow-hidden border-t border-pb-linha py-[clamp(18px,2vw,26px)] text-pb-texto wide:grid-cols-[56px_minmax(0,1fr)_320px_48px]"
+              className="relative grid grid-cols-[32px_minmax(0,1fr)_48px] items-center gap-6 overflow-hidden border-t border-pb-linha py-[clamp(18px,2vw,26px)] pr-3 text-pb-texto wide:pr-4 wide:grid-cols-[56px_minmax(0,1fr)_320px_48px]"
             >
               <span data-row-fill="" className="pointer-events-none absolute inset-0 origin-bottom scale-y-0 bg-pb-superficie" />
               <span className="relative text-sm text-pb-apoio tabular-nums">{project.n}</span>
@@ -108,9 +110,11 @@ const OtherProjects = () => {
               <span
                 data-row-arrow=""
                 aria-hidden="true"
-                className="relative box-content flex h-11 w-11 items-center justify-center justify-self-end rounded-full border border-pb-linha"
+                className="relative box-content flex h-11 w-11 items-center justify-center justify-self-end rounded-full border border-pb-linha text-pb-texto"
               >
-                <img src="/assets/arrow-up.png" alt="" className="h-3 w-3 brightness-0" />
+                <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                  <path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" />
+                </svg>
               </span>
             </a>
           ))}

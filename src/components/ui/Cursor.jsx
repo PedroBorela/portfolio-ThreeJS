@@ -5,6 +5,10 @@ const INTERACTIVE = 'a,button,input,textarea,select,[data-foot-letter]';
 
 // Cursor customizado: ponto (difference) + anel com label para [data-cursor].
 // Só é montado com (pointer: fine) e sem prefers-reduced-motion (ver App).
+// Cor do tema atual como rgba, para o GSAP conseguir animar
+const cor = (nome, a = 1) =>
+  `rgba(${getComputedStyle(document.documentElement).getPropertyValue(nome).trim().split(/\s+/).join(',')},${a})`;
+
 const Cursor = () => {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
@@ -51,15 +55,15 @@ const Cursor = () => {
 
       if (withLabel) {
         label.textContent = withLabel.getAttribute('data-cursor');
-        gsap.to(ring, { scale: 1, backgroundColor: '#8CE63C', borderColor: 'rgba(16,20,17,0)', duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
+        gsap.to(ring, { scale: 1, backgroundColor: '#8CE63C', borderColor: cor('--pb-texto', 0), duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
         gsap.to(label, { opacity: 1, duration: 0.3, delay: 0.08, overwrite: 'auto' });
         gsap.to(dot, { scale: 0, duration: 0.3, overwrite: 'auto' });
       } else if (interactive) {
-        gsap.to(ring, { scale: 0.72, backgroundColor: 'rgba(140,230,60,0.18)', borderColor: 'rgba(16,20,17,0.7)', duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
+        gsap.to(ring, { scale: 0.72, backgroundColor: 'rgba(140,230,60,0.18)', borderColor: cor('--pb-texto', 0.7), duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
         gsap.to(label, { opacity: 0, duration: 0.2, overwrite: 'auto' });
         gsap.to(dot, { scale: 1, duration: 0.3, overwrite: 'auto' });
       } else {
-        gsap.to(ring, { scale: 0.45, backgroundColor: 'rgba(140,230,60,0)', borderColor: 'rgba(16,20,17,0.3)', duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
+        gsap.to(ring, { scale: 0.45, backgroundColor: 'rgba(140,230,60,0)', borderColor: cor('--pb-texto', 0.3), duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
         gsap.to(label, { opacity: 0, duration: 0.2, overwrite: 'auto' });
         gsap.to(dot, { scale: 1, duration: 0.3, overwrite: 'auto' });
       }

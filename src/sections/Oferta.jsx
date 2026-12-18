@@ -76,7 +76,7 @@ const Oferta = () => {
               className="mt-1 flex w-fit items-center gap-2.5 border-b border-pb-texto pb-1 text-base font-bold text-pb-texto transition-colors hover:border-pb-verde hover:text-pb-verde"
             >
               {OFERTA.linkServicos}
-              <img src="/assets/arrow-up.png" alt="" className="h-2.5 w-2.5 brightness-0" />
+              <img src="/assets/arrow-up.png" alt="" className="icone h-2.5 w-2.5" />
             </a>
           </div>
         </div>

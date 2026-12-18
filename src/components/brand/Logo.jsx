@@ -4,7 +4,7 @@ import { STAR, ORBIT, VIEWBOX } from './logoPaths';
 export const LogoIcon = ({ className = '', claro = false, title }) => (
   <svg viewBox={VIEWBOX} className={className} role={title ? 'img' : undefined} aria-hidden={title ? undefined : true}>
     {title && <title>{title}</title>}
-    <path d={STAR} fill={claro ? '#F5F7F2' : '#101411'} fillRule="evenodd" />
+    <path d={STAR} fill={claro ? '#F5F7F2' : 'rgb(var(--pb-texto))'} fillRule="evenodd" />
     <path d={ORBIT} fill="#8CE63C" />
   </svg>
 );

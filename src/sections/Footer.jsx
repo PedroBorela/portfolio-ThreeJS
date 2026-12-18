@@ -7,6 +7,7 @@ import { EMAIL, MARCA } from '../constants/portfolio';
 import { Bordao, LogoIcon } from '../components/brand/Logo';
 
 // A assinatura em letras grandes; o ".dev" acende em verde legível
+const cor = (nome) => `rgb(${getComputedStyle(document.documentElement).getPropertyValue(nome).trim().split(/\s+/).join(',')})`;
 const WORDS = [{ t: 'pedroborela', verde: false }, { t: '.dev', verde: true }];
 
 const Footer = () => {
@@ -36,8 +37,8 @@ const Footer = () => {
   const fillLetter = contextSafe((e) => {
     const letter = e.currentTarget;
     letterBounce(letter);
-    const base = letter.dataset.verde ? '#1C7A33' : '#101411';
-    gsap.fromTo(letter, { color: letter.dataset.verde ? '#101411' : '#1C7A33' }, { color: base, duration: 1.2, ease: 'power2.out', overwrite: 'auto' });
+    // Pisca na outra cor e volta para a do tema (clearProps devolve a classe)
+    gsap.fromTo(letter, { color: '#8CE63C' }, { color: cor(letter.dataset.verde ? '--pb-verde' : '--pb-texto'), duration: 1.2, ease: 'power2.out', overwrite: 'auto', clearProps: 'color' });
   });
 
   return (
@@ -64,7 +65,7 @@ const Footer = () => {
             onClick={() => scrollToTarget(lenis, 0, 2)}
             className="flex items-center gap-2.5 rounded-md border border-pb-linha bg-pb-superficie px-4 py-2.5 text-[15px] text-pb-texto"
           >
-            Voltar ao topo <img src="/assets/arrow-up.png" alt="" className="h-2.5 w-2.5 -rotate-45 brightness-0" />
+            Voltar ao topo <img src="/assets/arrow-up.png" alt="" className="h-2.5 w-2.5 -rotate-45 icone" />
           </MagneticButton>
         </div>
 

@@ -6,6 +6,7 @@ import { useLenisInstance } from '../hooks/useLenis';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import MagneticButton from '../components/ui/MagneticButton';
 import { Assinatura } from '../components/brand/Logo';
+import BotaoTema from '../components/ui/BotaoTema';
 
 const Navbar = ({ path }) => {
   const rootRef = useRef(null);
@@ -143,7 +144,8 @@ const Navbar = ({ path }) => {
             ))}
           </nav>
 
-          <div className="flex items-center gap-5 justify-self-end">
+          <div className="flex items-center gap-3 justify-self-end">
+            <BotaoTema />
             <MagneticButton
               href="#contact"
               strength={0.3}

@@ -27,12 +27,12 @@ const Dor = () => {
           <figcaption className="text-base leading-[1.6] text-pb-apoio">{DOR.legenda}</figcaption>
         </figure>
 
-        <div data-fade="" className="flex flex-col justify-between gap-10 rounded-[12px] bg-pb-texto p-[clamp(28px,4vw,56px)] text-pb-fundo">
-          <span className="text-sm font-bold uppercase tracking-[0.14em] text-pb-slime">{DOR.labelResposta}</span>
+        <div data-fade="" className="flex flex-col justify-between gap-10 rounded-[12px] bg-pb-contraste p-[clamp(28px,4vw,56px)] text-pb-sobre">
+          <span className="text-sm font-bold uppercase tracking-[0.14em] text-pb-inv">{DOR.labelResposta}</span>
           <p className="m-0 text-[clamp(34px,4.2vw,60px)] font-extrabold leading-[1.05] tracking-[-0.035em]">
             <Bordao texto={MARCA.bordao} />
           </p>
-          <p className="m-0 max-w-[520px] text-[17px] leading-[1.65] text-pb-fundo/80 [text-wrap:pretty]">{DOR.texto}</p>
+          <p className="m-0 max-w-[520px] text-[17px] leading-[1.65] text-pb-sobre/80 [text-wrap:pretty]">{DOR.texto}</p>
         </div>
       </div>
     </section>

@@ -38,10 +38,49 @@
 @tailwind utilities;
 
 @layer base {
+  /* Tema claro (padrão do kit) e escuro. Valores em "R G B" para o Tailwind aplicar opacidade. */
+  :root {
+    color-scheme: light;
+    --pb-fundo: 245 247 242;
+    --pb-superficie: 255 255 255;
+    --pb-texto: 16 20 17;
+    --pb-apoio: 75 84 77;
+    --pb-linha: 220 226 216;
+    --pb-sombra: 227 232 223;
+    --pb-slime: 140 230 60;
+    --pb-verde: 28 122 51;
+    --pb-grafite: 31 35 33;
+    --pb-azul: 47 91 234;
+    /* superfícies de contraste (faixa, cartão "A resposta") e o que vai sobre elas */
+    --pb-contraste: 16 20 17;
+    --pb-sobre: 245 247 242;
+    --pb-inv: 140 230 60;
+    --pb-sombra-card: 0 1px 0 rgb(16 20 17 / 0.04), 0 24px 48px -32px rgb(16 20 17 / 0.18);
+  }
+
+  /* Escuro do design system: fundo #101411 (pb-escuro), estrela #F5F7F2 (A-branco), ".dev" em #8CE63C */
+  :root[data-tema='escuro'] {
+    color-scheme: dark;
+    --pb-fundo: 16 20 17;
+    --pb-superficie: 31 35 33; /* grafite #1F2321 do design system */
+    --pb-texto: 245 247 242;
+    --pb-apoio: 185 194 182; /* #B9C2B6, secundário sobre o escuro no design system */
+    --pb-linha: 50 56 52;
+    --pb-sombra: 26 31 28;
+    /* no escuro o verde vivo já é legível como letra: vira a cor de palavra-chave */
+    --pb-verde: 140 230 60;
+    --pb-grafite: 10 13 11;
+    --pb-azul: 128 160 255; /* #2F5BEA não tem contraste para letra no escuro: versão clara */
+    --pb-contraste: 245 247 242;
+    --pb-sobre: 16 20 17;
+    --pb-inv: 28 122 51;
+    --pb-sombra-card: 0 1px 0 rgb(0 0 0 / 0.3), 0 24px 48px -28px rgb(0 0 0 / 0.6);
+  }
+
   html,
   body {
     margin: 0;
-    background: #f5f7f2;
+    background: rgb(var(--pb-fundo));
   }
 
   html {
@@ -69,12 +108,12 @@
   }
 
   ::selection {
-    background: #8ce63c;
+    background: rgb(var(--pb-slime));
     color: #101411;
   }
 
   :focus-visible {
-    outline: 2px solid #2f5bea;
+    outline: 2px solid rgb(var(--pb-azul));
     outline-offset: 3px;
   }
 }
@@ -82,10 +121,10 @@
 @layer components {
   /* Cartão branco do kit: superfície, linha e sombra curta */
   .card {
-    background: #ffffff;
-    border: 1px solid #dce2d8;
+    background: rgb(var(--pb-superficie));
+    border: 1px solid rgb(var(--pb-linha));
     border-radius: 12px;
-    box-shadow: 0 1px 0 rgba(16, 20, 17, 0.04), 0 24px 48px -32px rgba(16, 20, 17, 0.18);
+    box-shadow: var(--pb-sombra-card);
   }
 
   /* Marca-texto verde atrás da palavra (o verde vivo nunca vira letra sobre o claro) */
@@ -102,9 +141,22 @@
     right: -0.08em;
     bottom: 0.08em;
     height: 0.42em;
-    background: #8ce63c;
+    background: rgb(var(--pb-slime));
     border-radius: 0.06em;
     transform-origin: left center;
+  }
+
+  :root[data-tema='escuro'] .marca-texto {
+    color: #101411;
+  }
+
+  /* Ícones raster pretos: ficam pretos no claro e claros no escuro */
+  .icone {
+    filter: brightness(0);
+  }
+
+  :root[data-tema='escuro'] .icone {
+    filter: brightness(0) invert(1);
   }
 
   /* Botões do kit */
@@ -132,13 +184,13 @@
   }
 
   .btn-linha {
-    border: 1px solid #101411;
-    color: #101411;
+    border: 1px solid rgb(var(--pb-texto));
+    color: rgb(var(--pb-texto));
   }
 
   .btn-linha:hover {
-    background: #101411;
-    color: #f5f7f2;
+    background: rgb(var(--pb-texto));
+    color: rgb(var(--pb-fundo));
   }
 
   /* Projetos: largura do card no scroll horizontal */

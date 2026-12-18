@@ -32,7 +32,7 @@ const About = () => {
       <div className="mx-auto grid max-w-site grid-cols-1 items-center gap-[clamp(40px,6vw,96px)] wide:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
         {/* Foto no círculo com anel verde, como nos posts: a cabeça sai pela borda de cima */}
         <div data-fade="" className="relative mx-auto aspect-square w-[min(78vw,420px)]">
-          <div className="absolute inset-0 rounded-full bg-pb-texto" />
+          <div className="absolute inset-0 rounded-full bg-pb-contraste" />
           <div data-anel="" className="absolute -inset-[10px] rounded-full border-[6px] border-pb-slime" />
           {/* Recorte com fundo transparente: embaixo a foto fica dentro do círculo; em cima, a cabeça passa da borda */}
           <div className="absolute inset-0 overflow-hidden rounded-full">
@@ -64,14 +64,13 @@ const About = () => {
             </span>
           </div>
 
-          {/* Bastidor: grafite = tecnologia. Discreto, para quem quiser saber como é feito */}
-          <div data-fade="" className="mt-10 rounded-[10px] bg-pb-grafite px-5 py-4 text-[14px] leading-[1.6] text-pb-fundo/75">
-            <span className="mr-2 font-bold uppercase tracking-[0.14em] text-pb-slime">{BASTIDOR.label}</span>
-            Feito com {BASTIDOR.ferramentas}. {BASTIDOR.formacao}.{' '}
-            <a href={GITHUB} target="_blank" rel="noreferrer" className="text-pb-fundo underline underline-offset-4">
-              GitHub
+          {/* Bastidor: uma linha discreta, para quem quiser saber como é feito */}
+          <p data-fade="" className="mb-0 mt-10 max-w-[620px] border-t border-pb-linha pt-5 text-[13px] leading-[1.7] text-pb-apoio">
+            <span className="font-bold text-pb-texto">{BASTIDOR.label}:</span> feito com {BASTIDOR.ferramentas}. {BASTIDOR.formacao}.{' '}
+            <a href={GITHUB} target="_blank" rel="noreferrer" className="text-pb-texto underline decoration-pb-linha underline-offset-4 hover:decoration-pb-texto">
+              Ver o GitHub
             </a>
-          </div>
+          </p>
         </div>
       </div>
     </section>

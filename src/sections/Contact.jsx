@@ -12,8 +12,8 @@ const EMAILJS = {
 };
 
 const SOCIALS = [
-  { label: `Instagram ${INSTAGRAM.handle}`, href: INSTAGRAM.href, icon: '/assets/instagram.svg', iconClass: 'h-1/2 w-1/2 brightness-0' },
-  { label: 'LinkedIn', href: LINKEDIN, icon: '/assets/tech/linkedin.svg', iconClass: 'h-[44%] w-[44%] brightness-0' },
+  { label: `Instagram ${INSTAGRAM.handle}`, href: INSTAGRAM.href, icon: '/assets/instagram.svg', iconClass: 'icone h-1/2 w-1/2' },
+  { label: 'LinkedIn', href: LINKEDIN, icon: '/assets/tech/linkedin.svg', iconClass: 'icone h-[44%] w-[44%]' },
 ];
 
 const FIELD_CLASS =
@@ -51,7 +51,7 @@ const SelectField = ({ label, name, options, ...props }) => (
         src="/assets/arrow-up.png"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute right-5 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-[135deg] opacity-60 brightness-0"
+        className="pointer-events-none absolute right-5 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-[135deg] opacity-60 icone"
       />
     </span>
   </label>
@@ -170,7 +170,7 @@ const Contact = ({
               className="mt-6 flex w-fit items-center gap-2.5 border-b border-pb-texto pb-1 text-base font-bold text-pb-texto transition-colors hover:border-pb-verde hover:text-pb-verde"
             >
               {CONTATO.linkServicos}
-              <img src="/assets/arrow-up.png" alt="" className="h-2.5 w-2.5 brightness-0" />
+              <img src="/assets/arrow-up.png" alt="" className="icone h-2.5 w-2.5" />
             </a>
           )}
           <div data-fade="" className="mt-10 flex flex-col gap-6">
