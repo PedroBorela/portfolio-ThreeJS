@@ -63,7 +63,7 @@ const Hero = ({ revealed, logoPronta = false, logoEscondida = false }) => {
         play={revealed}
         pronta={logoPronta}
         escondida={logoEscondida}
-        className="pointer-events-none absolute right-[-22vw] top-[64px] h-[78vw] w-[78vw] wide:right-[-12vw] wide:top-1/2 wide:h-[min(90vh,56vw)] wide:w-[min(90vh,56vw)] wide:-translate-y-[46%]"
+        className="pointer-events-none absolute right-[-22vw] top-[64px] h-[78vw] w-[78vw] sm:right-[-8vw] sm:h-[56vw] sm:w-[56vw] wide:right-[-12vw] wide:top-1/2 wide:h-[min(90vh,56vw)] wide:w-[min(90vh,56vw)] wide:-translate-y-[46%]"
       />
 
       <div className="relative mx-auto flex min-h-[calc(100svh-150px)] w-full max-w-site flex-col justify-end gap-10 pt-[46vw] wide:justify-center wide:pt-0">
@@ -72,7 +72,7 @@ const Hero = ({ revealed, logoPronta = false, logoEscondida = false }) => {
           {HERO.titulo.map((linha) => {
             const { texto, marca } = parseLinha(linha);
             return (
-              <span key={linha} aria-hidden="true" className="block overflow-hidden pb-[0.08em]">
+              <span key={linha} aria-hidden="true" className="-my-[0.14em] block overflow-hidden py-[0.14em]">
                 <span data-hero-line="" className="block">
                   {marca ? (
                     <span className="marca-texto">

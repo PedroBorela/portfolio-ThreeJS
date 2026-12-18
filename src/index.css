@@ -214,7 +214,7 @@
 
   @media (min-width: 861px) and (min-height: 720px) {
     .project-card {
-      width: min(76vw, max(380px, calc((100vh - 470px) * 1.69)));
+      width: min(76vw, max(380px, calc((100vh - 520px) * 1.69)));
     }
 
     .project-track {

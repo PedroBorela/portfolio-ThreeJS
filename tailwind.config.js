@@ -8,6 +8,8 @@ export default {
       // Breakpoint único do protótipo: "wide" é o layout de desktop, o resto é "narrow".
       screens: {
         wide: { raw: '(min-width: 861px) and (min-height: 720px)' },
+        // a partir daqui os links do topo cabem em linha; abaixo, o menu em tela cheia
+        nav: { raw: '(min-width: 1100px)' },
       },
       fontFamily: {
         // Sora nos títulos, Inter no texto, Gorgias (Adobe Fonts, kit zxr0hwq) só em destaques

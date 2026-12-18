@@ -3,6 +3,7 @@ import emailjs from '@emailjs/browser';
 import { SERVICE_OPTIONS, EMAIL, INSTAGRAM, LINKEDIN, CONTATO, MARCA } from '../constants/portfolio';
 import { gsap, useGSAP, revelar, MOTION } from '../lib/gsap';
 import Cabeca from '../components/ui/Cabeca';
+import Gaveta from '../components/ui/Gaveta';
 import MagneticButton from '../components/ui/MagneticButton';
 import SectionTitle from '../components/ui/SectionTitle';
 import { Bordao } from '../components/brand/Logo';
@@ -44,31 +45,6 @@ const Field = ({ label, name, multiline = false, optional = false, ...props }) =
     </label>
   );
 };
-
-const SelectField = ({ label, name, options, ...props }) => (
-  <label className="group flex min-w-0 flex-col gap-1">
-    <span className="text-[14px] font-bold text-pb-texto">{label}</span>
-    <span className="relative block">
-      <select name={name} className={`${FIELD_CLASS} cursor-pointer appearance-none pr-10 invalid:text-pb-apoio/50 [&>option]:bg-pb-fundo [&>option]:text-pb-texto`} {...props}>
-        <option value="" disabled>
-          Selecione uma opção
-        </option>
-        {options.map((option) => (
-          <option key={option.id} value={option.id}>
-            {option.name}
-          </option>
-        ))}
-      </select>
-      <img
-        src="/assets/arrow-up.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute right-1 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-[135deg] opacity-60 icone"
-      />
-      <LinhaFoco />
-    </span>
-  </label>
-);
 
 const serviceName = (id) => SERVICE_OPTIONS.find((option) => option.id === id)?.name ?? 'Não informado';
 
@@ -224,14 +200,7 @@ const Contact = ({
             <Field label="E-mail" name="email" type="email" placeholder="maria@empresa.com" autoComplete="email" required />
             <Field label="WhatsApp" optional name="phone" type="tel" inputMode="tel" placeholder="(33) 99999-9999" autoComplete="tel" />
           </div>
-          <SelectField
-            label="Serviço"
-            name="service"
-            options={SERVICE_OPTIONS}
-            value={service}
-            onChange={(e) => setService(e.target.value)}
-            required
-          />
+          <Gaveta label="Serviço" name="service" options={SERVICE_OPTIONS} value={service} onChange={setService} required />
           <Field
             label="Mensagem"
             name="message"

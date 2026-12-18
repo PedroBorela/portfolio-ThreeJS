@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ScrollTrigger, queueRefresh, FINE, REDUCE } from './lib/gsap';
+import { gsap, ScrollTrigger, queueRefresh, matches, FINE, REDUCE } from './lib/gsap';
 import { ROUTES, navigate, resolveRoute, usePath } from './lib/router';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { LenisContext, useLenis, scrollToTarget } from './hooks/useLenis';
@@ -24,6 +24,7 @@ const App = () => {
   const finePointer = useMediaQuery(FINE);
   const rootRef = useRef(null);
   const pendingHash = useRef(null);
+  const cortinaRef = useRef(null);
   const path = resolveRoute(usePath());
 
   // Tela de carregamento com a assinatura da logo: uma vez por sessão e nunca com movimento reduzido.
@@ -111,7 +112,19 @@ const App = () => {
     if (linkPath !== path) {
       e.preventDefault();
       pendingHash.current = url.hash.length > 1 ? url.hash : null;
-      navigate(linkPath + url.hash);
+      const cortina = cortinaRef.current;
+      if (!cortina || matches(REDUCE)) {
+        navigate(linkPath + url.hash);
+        return;
+      }
+      // Troca de página com cortina: sobe cobrindo, a página troca por baixo e ela continua subindo
+      gsap
+        .timeline()
+        .set(cortina, { visibility: 'visible', yPercent: 100 })
+        .to(cortina, { yPercent: 0, duration: 0.6, ease: 'expo.inOut' })
+        .add(() => navigate(linkPath + url.hash))
+        .to(cortina, { yPercent: -100, duration: 0.7, ease: 'expo.inOut' }, '+=0.12')
+        .set(cortina, { visibility: 'hidden' });
       return;
     }
     if (url.hash.length < 2) return;
@@ -125,6 +138,7 @@ const App = () => {
     <LenisContext.Provider value={lenis}>
       <div ref={rootRef} onClick={onLinkClick} className="relative min-h-screen overflow-x-clip bg-pb-fundo text-pb-apoio">
         {intro && <Intro onDone={fimIntro} onCortina={() => setRevealed(true)} />}
+        <div ref={cortinaRef} aria-hidden="true" className="invisible fixed inset-0 z-[90] bg-pb-texto" />
         {finePointer && !reduceMotion && <Cursor />}
         <Navbar path={path} />
         <main className="relative z-[1]">

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap, useGSAP, letterBounce, MOTION } from '../lib/gsap';
 import { useBrasiliaClock } from '../hooks/useBrasiliaClock';
 import { useLenisInstance, scrollToTarget } from '../hooks/useLenis';
@@ -15,6 +15,23 @@ const Footer = () => {
   const nameRef = useRef(null);
   const time = useBrasiliaClock('hm');
   const lenis = useLenisInstance();
+
+  // O nome ocupa a largura toda sem nunca cortar: mede em 100px e escala até caber na linha
+  useEffect(() => {
+    const el = nameRef.current;
+    if (!el) return undefined;
+    const ajustar = () => {
+      const largura = el.parentElement.clientWidth;
+      el.style.fontSize = '100px';
+      const natural = el.scrollWidth;
+      if (natural) el.style.fontSize = `${Math.floor((100 * largura * 0.995) / natural)}px`;
+    };
+    ajustar();
+    const ro = new ResizeObserver(ajustar);
+    ro.observe(el.parentElement);
+    document.fonts?.ready.then(ajustar);
+    return () => ro.disconnect();
+  }, []);
 
   const { contextSafe } = useGSAP(
     () => {
@@ -76,7 +93,7 @@ const Footer = () => {
         <div
           ref={nameRef}
           aria-hidden="true"
-          className="mb-5 mt-[clamp(40px,6vw,72px)] flex select-none items-end justify-between overflow-hidden pb-[0.04em] font-display text-[clamp(34px,10.4vw,176px)] font-extrabold leading-[0.95] tracking-[-0.05em]"
+          className="mb-5 mt-[clamp(40px,6vw,72px)] flex w-max select-none items-end overflow-hidden pb-[0.04em] font-display text-[100px] font-extrabold leading-[0.95] tracking-[-0.05em]"
         >
           {WORDS.map((word) => (
             <span key={word.t} className="contents">

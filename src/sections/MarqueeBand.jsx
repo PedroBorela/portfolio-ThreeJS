@@ -1,8 +1,8 @@
 import { MARQUEE } from '../constants/portfolio';
 import Marquee from '../components/ui/Marquee';
-import { EstrelaTraco } from '../components/brand/Logo';
+import { LogoIcon } from '../components/brand/Logo';
 
-// Faixa inclinada entre o topo e a crença: o que entra na oferta de entrada, separado pela estrela em traço.
+// Faixa inclinada entre o topo e a crença: o que entra na oferta de entrada, separado pela logo.
 const MarqueeBand = () => (
   <div className="relative z-[2] mx-[-4vw] -rotate-[1.5deg] overflow-hidden bg-pb-contraste py-[13px]">
     <Marquee
@@ -15,7 +15,7 @@ const MarqueeBand = () => (
           className="flex items-center gap-7 whitespace-nowrap pr-7 font-display text-[clamp(18px,2.2vw,30px)] font-extrabold tracking-[-0.03em] text-pb-sobre"
         >
           {text}
-          <EstrelaTraco className="h-[0.8em] w-[0.8em] text-pb-inv" espessura={40} />
+          <LogoIcon className="h-[0.9em] w-[0.9em] flex-none" estrela="rgb(var(--pb-sobre))" />
         </span>
       )}
     />

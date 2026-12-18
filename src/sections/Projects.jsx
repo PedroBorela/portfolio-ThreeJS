@@ -45,7 +45,7 @@ const ProjectCard = ({ project, index }) => (
         <span className="sr-only"> {project.title}</span>
         <img src="/assets/arrow-up.png" alt="" className="icone h-3 w-3" />
       </a>
-      <p className="col-start-2 m-0 max-w-[620px] text-[15px] leading-[1.55] text-pb-apoio wide:hidden">{project.desc}</p>
+      <p className="col-start-2 m-0 max-w-[620px] text-[15px] leading-[1.55] text-pb-apoio wide:col-span-2 wide:line-clamp-2">{project.desc}</p>
     </div>
   </article>
 );

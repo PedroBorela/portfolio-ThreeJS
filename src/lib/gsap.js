@@ -25,14 +25,20 @@ export function revelar(scope) {
       type: 'lines',
       mask: 'lines',
       autoSplit: true,
-      onSplit: (self) =>
-        gsap.from(self.lines, {
+      onSplit: (self) => {
+        // Folga na máscara para não cortar acento, ascendente (f, l, S) nem descendente (g, p)
+        self.masks?.forEach((m) => {
+          m.style.paddingBlock = '0.14em';
+          m.style.marginBlock = '-0.14em';
+        });
+        return gsap.from(self.lines, {
           yPercent: 110,
           duration: el.dataset.split === 'texto' ? 1 : 1.2,
           ease: 'expo.out',
           stagger: el.dataset.split === 'texto' ? 0.05 : 0.09,
           scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-        }),
+        });
+      },
     });
   });
   gsap.utils.toArray('[data-traco]', scope).forEach((el) => {

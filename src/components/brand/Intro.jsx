@@ -13,8 +13,8 @@ import { tracarEstrela, orbitaEm, logoVazia } from './logoMotion';
 const NOME = 'pedroborela';
 const TUDO = `${NOME}.dev`;
 const SUJO = '#&0<$A%@!?*/';
-const MIN = 1.2; // nunca some rápido demais
-const MAX = 2.6; // nem segura o visitante
+const MIN = 1.05; // nunca some rápido demais
+const MAX = 2.1; // nem segura o visitante
 
 const pronto = () =>
   Promise.all([
@@ -41,6 +41,7 @@ const Intro = ({ onDone, onCortina }) => {
       const cortina = root.querySelector('[data-cortina]');
       const rodape = root.querySelectorAll('[data-rodape]');
 
+      const inicio = performance.now();
       logoVazia(gsap, svg);
       orbitaEm(svg, 0);
 
@@ -70,7 +71,7 @@ const Intro = ({ onDone, onCortina }) => {
       const tl = gsap.timeline();
       gsap.set(rodape, { yPercent: 110 });
       tl.to(rodape, { yPercent: 0, duration: 0.7, ease: 'expo.out', stagger: 0.05 }, 0);
-      tracarEstrela(gsap, tl, svg, 0.05, 1.6);
+      tracarEstrela(gsap, tl, svg, 0.05, 1.9);
       // Até 90% num ritmo que desacelera; os últimos 10% só quando a página estiver pronta
       tl.to(prog, { v: 0.9, duration: MIN, ease: 'power2.out', onUpdate: pintar }, 0.1)
         // esperando a página: continua andando devagar, nunca para no lugar
@@ -81,7 +82,12 @@ const Intro = ({ onDone, onCortina }) => {
         if (saiu) return;
         saiu = true;
         tl.kill();
-        const s = gsap.timeline({ onComplete: onDone });
+        const s = gsap.timeline({
+          onComplete: () => {
+            window.__pbIntroMs = Math.round(performance.now() - inicio);
+            onDone();
+          },
+        });
         saidaRef.current = s;
         if (rapido) s.timeScale(2.2);
         gsap.set(svg.querySelector('[data-sf]'), { opacity: 1 });
@@ -103,7 +109,7 @@ const Intro = ({ onDone, onCortina }) => {
           g,
           {
             v: 1,
-            duration: 0.22,
+            duration: 0.18,
             ease: 'none',
             onUpdate: () => {
               const forte = Math.sin(g.v * Math.PI);
@@ -125,14 +131,14 @@ const Intro = ({ onDone, onCortina }) => {
               });
             },
           },
-          0.62,
-        ).set(cursor, { opacity: 0 }, 0.84);
+          0.5,
+        ).set(cursor, { opacity: 0 }, 0.72);
 
         // Cortina sobe e a estrela voa até o lugar dela no topo
-        s.addLabel('voo', 0.86)
-          .to(nomeBox, { yPercent: -120, opacity: 0, duration: 0.45, ease: 'power3.in' }, 'voo')
-          .to(cortina, { yPercent: -100, duration: 0.95, ease: 'expo.inOut' }, 'voo+=0.1')
-          .add(() => onCortina?.(), 'voo+=0.45')
+        s.addLabel('voo', 0.68)
+          .to(nomeBox, { yPercent: -120, opacity: 0, duration: 0.35, ease: 'power3.in' }, 'voo')
+          .to(cortina, { yPercent: -100, duration: 0.7, ease: 'expo.inOut' }, 'voo+=0.05')
+          .add(() => onCortina?.(), 'voo+=0.3')
           .add(() => {
             const alvo = document.querySelector('[data-hero-logo] svg');
             if (!alvo) {
@@ -145,14 +151,13 @@ const Intro = ({ onDone, onCortina }) => {
               x: b.left + b.width / 2 - (a.left + a.width / 2),
               y: b.top + b.height / 2 - (a.top + a.height / 2),
               scale: b.width / a.width,
-              duration: 0.95,
+              duration: 0.75,
               ease: 'expo.inOut',
             });
-          }, 'voo+=0.1')
-          .to({}, { duration: 0.95 }, 'voo+=0.1');
+          }, 'voo+=0.05')
+          .to({}, { duration: 0.75 }, 'voo+=0.05');
       };
 
-      const inicio = performance.now();
       let encerrado = false;
       pronto().then(() => {
         if (encerrado) return;

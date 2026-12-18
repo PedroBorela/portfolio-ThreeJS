@@ -27,7 +27,7 @@ const SectionTitle = ({ lines, className = '' }) => {
   return (
     <h2 ref={titleRef} className={`m-0 font-display font-extrabold text-pb-texto ${className}`}>
       {lines.map((line) => (
-        <span key={line} className="block overflow-hidden pb-[0.08em]">
+        <span key={line} className="-my-[0.14em] block overflow-hidden py-[0.14em]">
           <span data-line="" className="block">
             {line}
           </span>

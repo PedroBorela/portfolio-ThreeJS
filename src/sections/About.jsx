@@ -2,6 +2,8 @@ import { useRef } from 'react';
 import { SOBRE, BASTIDOR, INSTAGRAM, GITHUB } from '../constants/portfolio';
 import { gsap, useGSAP, revelar, MOTION } from '../lib/gsap';
 import Cabeca from '../components/ui/Cabeca';
+
+const FOTO = 'absolute bottom-0 left-1/2 w-[92%] max-w-none -translate-x-1/2';
 import { useBrasiliaClock } from '../hooks/useBrasiliaClock';
 
 // Sobre, curto: quem faz, de onde, e a linha discreta de bastidor (ferramentas e formação).
@@ -15,11 +17,16 @@ const About = () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION, () => {
         revelar(root);
-        // A foto sobe um pouco mais devagar que a página (parallax dentro do recorte)
+        // O anel gira e assenta quando a seção chega, e o círculo sobe um pouco mais devagar que a página
         gsap.fromTo(
-          root.querySelector('[data-foto]'),
-          { yPercent: 0 },
-          { yPercent: -9, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } },
+          root.querySelector('[data-anel]'),
+          { rotate: -90, scale: 0.9 },
+          { rotate: 0, scale: 1, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: root, start: 'top 75%', once: true } },
+        );
+        gsap.fromTo(
+          root.querySelector('[data-foto-circulo]'),
+          { yPercent: 10 },
+          { yPercent: -6, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } },
         );
       });
       return () => mm.revert();
@@ -29,17 +36,17 @@ const About = () => {
 
   return (
     <section ref={rootRef} id="about" className="px-gutter pb-section-end pt-section">
-      <div className="mx-auto grid max-w-site grid-cols-1 items-center gap-[clamp(40px,6vw,96px)] wide:grid-cols-[minmax(0,460px)_minmax(0,1fr)]">
-        {/* Foto grande num retângulo verde, revelada por cortina; o recorte com fundo transparente fica sobre o verde */}
-        <div data-cortina="" className="relative mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-[6px] bg-pb-slime">
-          <div data-foto="" className="absolute inset-x-0 -bottom-[12%] top-[10%]">
-            <img
-              src={SOBRE.foto}
-              alt={SOBRE.fotoAlt}
-              loading="lazy"
-              decoding="async"
-              className="absolute bottom-0 left-1/2 w-[84%] max-w-none -translate-x-1/2"
-            />
+      <div className="mx-auto grid max-w-site grid-cols-1 items-center gap-[clamp(40px,6vw,96px)] wide:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
+        {/* Foto no círculo com anel verde, como nos posts: a cabeça sai pela borda de cima */}
+        <div data-foto-circulo="" className="relative mx-auto aspect-square w-[min(78vw,420px)]">
+          <div className="absolute inset-0 rounded-full bg-pb-contraste" />
+          <div data-anel="" className="absolute -inset-[10px] rounded-full border-[6px] border-pb-slime" />
+          {/* Recorte com fundo transparente: embaixo a foto fica dentro do círculo; em cima, a cabeça passa da borda */}
+          <div className="absolute inset-0 overflow-hidden rounded-full">
+            <img src={SOBRE.foto} alt={SOBRE.fotoAlt} loading="lazy" decoding="async" className={FOTO} />
+          </div>
+          <div className="absolute inset-0 [clip-path:inset(-40%_0_50%_0)]">
+            <img src={SOBRE.foto} alt="" aria-hidden="true" loading="lazy" decoding="async" className={FOTO} />
           </div>
         </div>
 

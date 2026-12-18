@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { NAV, NAV_CTA, EMAIL } from '../constants/portfolio';
 import { gsap, ScrollTrigger, useGSAP, matches, REDUCE } from '../lib/gsap';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useBrasiliaClock } from '../hooks/useBrasiliaClock';
 import { useLenisInstance } from '../hooks/useLenis';
 import MagneticButton from '../components/ui/MagneticButton';
@@ -17,6 +18,7 @@ const Navbar = ({ path }) => {
   const [open, setOpen] = useState(false);
   const time = useBrasiliaClock('hm');
   const lenis = useLenisInstance();
+  const wide = useMediaQuery('(min-width: 1100px)');
 
   const { contextSafe } = useGSAP(
     () => {
@@ -87,6 +89,11 @@ const Navbar = ({ path }) => {
     };
   }, [open, lenis]);
 
+  // Ao passar para o layout de desktop o menu do celular fecha
+  useEffect(() => {
+    if (wide) setOpen(false);
+  }, [wide]);
+
   // Fecha antes da rolagem da âncora (tratada no App): o Lenis precisa voltar a rolar já
   const closeMenu = () => {
     if (!open) return;
@@ -119,7 +126,7 @@ const Navbar = ({ path }) => {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 border-b border-pb-linha bg-pb-fundo/90 opacity-0 backdrop-blur-[12px]"
         />
-        <div className="relative mx-auto grid max-w-site grid-cols-[minmax(0,1fr)_auto] items-center gap-4 wide:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <div className="relative mx-auto grid max-w-site grid-cols-[minmax(0,1fr)_auto] items-center gap-4 nav:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
           <MagneticButton
             href="/#home"
             strength={0.25}
@@ -132,7 +139,7 @@ const Navbar = ({ path }) => {
 
           <nav
             aria-label="Principal"
-            className={`hidden items-center gap-1 transition-opacity duration-300 wide:flex ${open ? 'pointer-events-none opacity-0' : ''}`}
+            className="hidden items-center gap-1 nav:flex"
           >
             {NAV.map((link) => (
               <a
@@ -160,7 +167,7 @@ const Navbar = ({ path }) => {
             <MagneticButton
               href="#contact"
               strength={0.3}
-              className="btn btn-slime hidden min-h-0 px-4 py-2.5 text-[15px] wide:inline-flex"
+              className="btn btn-slime hidden min-h-0 whitespace-nowrap px-4 py-2.5 text-[15px] wide:inline-flex"
             >
               {NAV_CTA}
             </MagneticButton>
@@ -171,9 +178,8 @@ const Navbar = ({ path }) => {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Fechar menu' : 'Abrir menu'}
-              className="relative flex h-11 items-center gap-3 rounded-full border border-pb-linha px-[13px] text-[15px] font-medium text-pb-texto transition-colors hover:border-pb-texto"
+              className="relative flex h-11 w-11 items-center justify-center rounded-full border border-pb-linha text-pb-texto transition-colors hover:border-pb-texto nav:hidden"
             >
-              <span className="hidden wide:inline">{open ? 'Fechar' : 'Menu'}</span>
               <span aria-hidden="true" className="relative flex h-[18px] w-[18px] items-center justify-center">
                 <span data-burger="top" className="absolute h-[1.5px] w-[18px] bg-pb-texto" />
                 <span data-burger="bottom" className="absolute h-[1.5px] w-[18px] bg-pb-texto" />
@@ -183,12 +189,12 @@ const Navbar = ({ path }) => {
         </div>
       </header>
 
-      <div aria-hidden="true" data-menu-camada="" className="invisible fixed inset-0 z-[48] bg-pb-slime [clip-path:inset(0%_0%_100%_0%)]" />
+      <div aria-hidden="true" data-menu-camada="" className="invisible fixed inset-0 z-[48] bg-pb-slime [clip-path:inset(0%_0%_100%_0%)] nav:hidden" />
       <div
         ref={menuRef}
         id="mobile-menu"
         inert={!open}
-        className="invisible fixed inset-0 z-[49] overflow-y-auto bg-pb-fundo px-gutter pb-8 pt-28 [clip-path:inset(0%_0%_100%_0%)] wide:pb-12 wide:pt-32"
+        className="invisible fixed inset-0 z-[49] overflow-y-auto bg-pb-fundo px-gutter pb-8 pt-28 [clip-path:inset(0%_0%_100%_0%)] nav:hidden"
       >
         <div className="mx-auto flex min-h-full w-full max-w-site flex-col justify-between gap-10 wide:grid wide:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] wide:items-end wide:gap-16">
         <nav aria-label="Menu">

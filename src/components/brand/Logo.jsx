@@ -1,18 +1,12 @@
 import { STAR, ORBIT, VIEWBOX } from './logoPaths';
 
-// Ícone "Corte limpo" estático: estrela + órbita verde, com os caminhos do arquivo oficial.
-export const LogoIcon = ({ className = '', claro = false, title }) => (
-  <svg viewBox={VIEWBOX} className={className} role={title ? 'img' : undefined} aria-hidden={title ? undefined : true}>
+// Ícone "Corte limpo" estático, sempre completo: estrela + órbita verde, com os caminhos do arquivo oficial.
+// `estrela` troca só a cor da estrela (ex.: sobre a faixa de contraste); a órbita é sempre #8CE63C.
+export const LogoIcon = ({ className = '', claro = false, estrela, title }) => (
+  <svg viewBox={VIEWBOX} className={className} role={title ? 'img' : undefined} aria-hidden={title ? undefined : true} overflow="visible">
     {title && <title>{title}</title>}
-    <path d={STAR} fill={claro ? '#F5F7F2' : 'rgb(var(--pb-texto))'} fillRule="evenodd" />
+    <path d={STAR} fill={estrela ?? (claro ? '#F5F7F2' : 'rgb(var(--pb-texto))')} fillRule="evenodd" />
     <path d={ORBIT} fill="#8CE63C" />
-  </svg>
-);
-
-// Estrela em traço: o mesmo contorno da estrela, sem preenchimento. Fecha o bordão.
-export const EstrelaTraco = ({ className = '', cor = 'currentColor', espessura = 34 }) => (
-  <svg viewBox={VIEWBOX} className={className} aria-hidden="true" overflow="visible">
-    <path d={STAR} fill="none" stroke={cor} strokeWidth={espessura} strokeLinejoin="round" />
   </svg>
 );
 
@@ -26,10 +20,10 @@ export const Assinatura = ({ className = '', iconClass = 'h-7 w-7' }) => (
   </span>
 );
 
-// Bordão do Líder com a estrela em traço no fim
+// Bordão do Líder fechado pela logo completa
 export const Bordao = ({ texto, className = '' }) => (
   <span className={`inline-flex items-center gap-[0.3em] font-destaque ${className}`}>
     {texto}
-    <EstrelaTraco className="h-[0.9em] w-[0.9em] flex-none" />
+    <LogoIcon className="h-[0.9em] w-[0.9em] flex-none" estrela="currentColor" />
   </span>
 );
