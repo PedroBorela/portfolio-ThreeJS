@@ -5,6 +5,7 @@ import MagneticButton from '../components/ui/MagneticButton';
 import Contact from '../sections/Contact';
 import Processo from '../sections/Processo';
 import { LogoIcon } from '../components/brand/Logo';
+import { useSomAoAparecer } from '../hooks/useSomAoAparecer';
 import { useTilt } from '../hooks/useTilt';
 
 const byTitle = (title) => FEATURED.find((project) => project.title === title);
@@ -57,6 +58,7 @@ const ServiceCard = ({ service, onChoose }) => {
     return (
       <article
         data-sobe=""
+        data-som-aparecer=""
         className="card relative overflow-hidden p-[clamp(28px,3.4vw,56px)] wide:col-span-3 wide:grid wide:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] wide:gap-x-16"
       >
         <LogoIcon className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 opacity-[0.07]" />
@@ -85,6 +87,7 @@ const ServiceCard = ({ service, onChoose }) => {
     <article
       ref={tiltRef}
       data-sobe=""
+      data-som-aparecer=""
       className="relative flex flex-col rounded-[12px] border border-pb-linha bg-pb-fundo p-card transition-colors hover:border-pb-texto/40 wide:row-span-6 wide:grid wide:grid-rows-subgrid wide:gap-y-0"
     >
       <span className="text-sm font-bold tabular-nums text-pb-verde">{service.n}</span>
@@ -110,6 +113,7 @@ const ServiceCard = ({ service, onChoose }) => {
 const Services = ({ revealed }) => {
   const rootRef = useRef(null);
   const introRef = useRef(null);
+  useSomAoAparecer(rootRef);
   const [service, setService] = useState('');
 
   useGSAP(
@@ -204,6 +208,7 @@ const Services = ({ revealed }) => {
                   target="_blank"
                   rel="noreferrer"
                   data-sobe=""
+                  data-som-aparecer=""
                   data-cursor="Visitar"
                   className="card group block p-2.5"
                 >

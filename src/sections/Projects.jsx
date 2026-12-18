@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { useSomAoAparecer } from '../hooks/useSomAoAparecer';
 import { FEATURED, CASES } from '../constants/portfolio';
 import { gsap, ScrollTrigger, useGSAP, revelar, WIDE, NARROW, REDUCE } from '../lib/gsap';
 import SectionTitle from '../components/ui/SectionTitle';
@@ -12,7 +13,7 @@ const ProjectCard = ({ project, index }) => {
   // O card inclina para longe do mouse, como um ímã empurrando para trás
   const tiltRef = useTilt(4);
   return (
-    <article data-card="" className="project-card relative flex-none">
+    <article data-card="" data-som-aparecer="" className="project-card relative flex-none">
       <a
         ref={tiltRef}
         href={project.href}
@@ -86,6 +87,7 @@ const Projects = () => {
   const trackRef = useRef(null);
   const barRef = useRef(null);
   const rolosRef = useRef(null);
+  useSomAoAparecer(rootRef);
 
   useGSAP(
     () => {

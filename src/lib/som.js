@@ -17,6 +17,7 @@ const MAPA = {
   enviado: { arq: 'confirm', vol: 0.35 },
   erro: { arq: 'negative_glitch_1', vol: 0.3 },
   pop: { arq: 'ui_pop', vol: 0.25 },
+  card: { arq: 'ui_pop', vol: 0.22 }, // cada card entrando na tela
   ligar: { arq: 'digital_click', vol: 0.3 }, // o próprio botão de som
   passo: { arq: 'chime', vol: 0.28 }, // cada passo do processo acendendo
 };
