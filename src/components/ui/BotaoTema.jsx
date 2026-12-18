@@ -1,20 +1,32 @@
+import { useRef } from 'react';
+import { gsap } from '../../lib/gsap';
 import { useTema } from '../../hooks/useTema';
 
 // Alterna entre o tema claro e o escuro. Sol no escuro (volta para o claro), lua no claro.
+// O ícone gira e troca enquanto o círculo do tema novo cobre a tela.
 const BotaoTema = ({ className = '' }) => {
   const { tema, alternar } = useTema();
+  const iconeRef = useRef(null);
   const escuro = tema === 'escuro';
+
+  const clicar = (e) => {
+    const botao = e.currentTarget;
+    alternar(botao);
+    if (iconeRef.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo(iconeRef.current, { rotate: -90, scale: 0.6 }, { rotate: 0, scale: 1, duration: 0.8, ease: 'elastic.out(1,0.5)' });
+    }
+  };
 
   return (
     <button
       type="button"
-      onClick={alternar}
+      onClick={clicar}
       aria-pressed={escuro}
       aria-label={escuro ? 'Usar tema claro' : 'Usar tema escuro'}
       title={escuro ? 'Tema claro' : 'Tema escuro'}
-      className={`flex h-11 w-11 items-center justify-center rounded-md border border-pb-linha bg-pb-superficie text-pb-texto transition-colors hover:border-pb-texto ${className}`}
+      className={`flex h-11 w-11 items-center justify-center rounded-full border border-pb-linha text-pb-texto transition-colors hover:border-pb-texto ${className}`}
     >
-      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg ref={iconeRef} viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {escuro ? (
           <>
             <circle cx="12" cy="12" r="4.2" />

@@ -239,3 +239,13 @@ html.gpu-lite *::after {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+/* Troca de tema: o tema novo entra num círculo a partir do botão (a animação fica em useTema.js) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
