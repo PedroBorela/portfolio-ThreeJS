@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, MOTION } from '../../lib/gsap';
 
-// H2 com gradiente prata; cada linha sobe de dentro da máscara ao entrar na tela.
+// H2 em Sora; cada linha sobe de dentro da máscara ao entrar na tela.
 const SectionTitle = ({ lines, className = '' }) => {
   const titleRef = useRef(null);
 
@@ -25,10 +25,10 @@ const SectionTitle = ({ lines, className = '' }) => {
   );
 
   return (
-    <h2 ref={titleRef} className={`m-0 font-semibold ${className}`}>
+    <h2 ref={titleRef} className={`m-0 font-display font-extrabold text-pb-texto ${className}`}>
       {lines.map((line) => (
         <span key={line} className="block overflow-hidden pb-[0.08em]">
-          <span data-line="" className="text-silver block">
+          <span data-line="" className="block">
             {line}
           </span>
         </span>

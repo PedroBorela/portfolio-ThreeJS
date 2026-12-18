@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { SERVICE_OPTIONS } from '../constants/portfolio';
+import { SERVICE_OPTIONS, EMAIL, INSTAGRAM, LINKEDIN, CONTATO, MARCA } from '../constants/portfolio';
 import { gsap, useGSAP, batchFade, MOTION } from '../lib/gsap';
 import MagneticButton from '../components/ui/MagneticButton';
 import SectionTitle from '../components/ui/SectionTitle';
-
-const EMAIL = 'pborela2014@gmail.com';
+import { Bordao } from '../components/brand/Logo';
 const EMAILJS = {
   serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
   templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
@@ -13,27 +12,21 @@ const EMAILJS = {
 };
 
 const SOCIALS = [
-  { label: 'GitHub', href: 'https://github.com/PedroBorela', icon: '/assets/github.svg', iconClass: 'h-1/2 w-1/2' },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/pedro-borela-25b421250/',
-    icon: '/assets/tech/linkedin.svg',
-    iconClass: 'h-[44%] w-[44%] brightness-0 invert',
-  },
-  { label: 'Instagram', href: 'https://instagram.com/pedro.borela', icon: '/assets/instagram.svg', iconClass: 'h-1/2 w-1/2' },
+  { label: `Instagram ${INSTAGRAM.handle}`, href: INSTAGRAM.href, icon: '/assets/instagram.svg', iconClass: 'h-1/2 w-1/2 brightness-0' },
+  { label: 'LinkedIn', href: LINKEDIN, icon: '/assets/tech/linkedin.svg', iconClass: 'h-[44%] w-[44%] brightness-0' },
 ];
 
 const FIELD_CLASS =
-  'min-h-14 w-full resize-none rounded-lg border border-pf-border bg-pf-surface px-5 py-3.5 text-lg text-pf-text-strong outline-none transition-colors placeholder:text-pf-muted focus:border-pf-muted';
+  'min-h-14 w-full resize-none rounded-lg border border-pb-linha bg-pb-superficie px-5 py-3.5 text-lg text-pb-texto outline-none transition-colors placeholder:text-pb-apoio/60 focus:border-pb-azul';
 
-// Campo do formulário (PfField): label acima, input #0E0E10 com borda #1C1C21
+// Campo do formulário: label acima, input branco com borda; o foco fica azul (cor de contato)
 const Field = ({ label, name, multiline = false, optional = false, ...props }) => {
   const Tag = multiline ? 'textarea' : 'input';
   return (
     <label className="flex min-w-0 flex-col gap-3">
-      <span className="text-lg text-pf-text">
+      <span className="text-base font-bold text-pb-texto">
         {label}
-        {optional && <span className="text-pf-muted"> (opcional)</span>}
+        {optional && <span className="font-normal text-pb-apoio"> (opcional)</span>}
       </span>
       <Tag name={name} className={FIELD_CLASS} {...props} />
     </label>
@@ -42,9 +35,9 @@ const Field = ({ label, name, multiline = false, optional = false, ...props }) =
 
 const SelectField = ({ label, name, options, ...props }) => (
   <label className="flex min-w-0 flex-col gap-3">
-    <span className="text-lg text-pf-text">{label}</span>
+    <span className="text-base font-bold text-pb-texto">{label}</span>
     <span className="relative block">
-      <select name={name} className={`${FIELD_CLASS} cursor-pointer appearance-none pr-12 invalid:text-pf-muted`} {...props}>
+      <select name={name} className={`${FIELD_CLASS} cursor-pointer appearance-none pr-12 invalid:text-pb-apoio/60`} {...props}>
         <option value="" disabled>
           Selecione uma opção
         </option>
@@ -58,7 +51,7 @@ const SelectField = ({ label, name, options, ...props }) => (
         src="/assets/arrow-up.png"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute right-5 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-[135deg] opacity-60"
+        className="pointer-events-none absolute right-5 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-[135deg] opacity-60 brightness-0"
       />
     </span>
   </label>
@@ -70,9 +63,9 @@ const SUBMIT_LABEL = { idle: 'Enviar mensagem', sending: 'Enviando...', sent: 'M
 
 // `service`/`onServiceChange` deixam a página de serviços pré-selecionar o serviço pelo card clicado.
 const Contact = ({
-  label = '06 · Contato',
-  titleLines = ['Vamos construir', 'algo juntos?'],
-  intro = 'Entre em contato para conversar sobre desenvolvimento de sites, sistemas, integrações ou outros projetos digitais.',
+  label = CONTATO.label,
+  titleLines = CONTATO.titulo,
+  intro = CONTATO.intro,
   service: controlledService,
   onServiceChange,
   servicesLink = true,
@@ -161,37 +154,31 @@ const Contact = ({
 
   return (
     <section ref={rootRef} id="contact" className="relative overflow-hidden px-gutter pb-section-end pt-section">
-      <img
-        src="/assets/terminal.png"
-        alt=""
-        loading="lazy"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.22] [mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent)]"
-      />
       <div className="relative mx-auto grid max-w-site grid-cols-1 items-start gap-[clamp(48px,6vw,96px)] wide:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div>
-          <span data-fade="" className="mb-4 block text-sm text-pf-muted">
+          <span data-fade="" className="mb-5 block text-sm font-bold uppercase tracking-[0.14em] text-pb-azul">
             {label}
           </span>
-          <SectionTitle lines={titleLines} className="text-[clamp(48px,6.6vw,100px)] leading-[0.98] tracking-[-0.045em]" />
-          <p data-fade="" className="mb-0 mt-8 max-w-[460px] text-lg leading-[1.6] text-pf-text">
+          <SectionTitle lines={titleLines} className="text-[clamp(40px,5.6vw,84px)] leading-[1] tracking-[-0.045em]" />
+          <p data-fade="" className="mb-0 mt-8 max-w-[460px] text-lg leading-[1.6] text-pb-apoio">
             {intro}
           </p>
           {servicesLink && (
             <a
               href="/servicos"
               data-fade=""
-              className="mt-6 flex w-fit items-center gap-2.5 border-b border-pf-muted-2 pb-1 text-base text-pf-text-strong transition-colors hover:border-white hover:text-white"
+              className="mt-6 flex w-fit items-center gap-2.5 border-b border-pb-texto pb-1 text-base font-bold text-pb-texto transition-colors hover:border-pb-verde hover:text-pb-verde"
             >
-              Ver serviços e o que está incluso
-              <img src="/assets/arrow-up.png" alt="" className="h-2.5 w-2.5" />
+              {CONTATO.linkServicos}
+              <img src="/assets/arrow-up.png" alt="" className="h-2.5 w-2.5 brightness-0" />
             </a>
           )}
           <div data-fade="" className="mt-10 flex flex-col gap-6">
             <a
               href={`mailto:${EMAIL}`}
-              className="flex w-fit items-center gap-2.5 text-xl text-pf-text-strong transition-colors hover:text-white"
+              className="flex w-fit items-center gap-2.5 text-xl font-bold text-pb-azul transition-colors hover:text-pb-texto"
             >
-              {EMAIL} <img src="/assets/arrow-up.png" alt="" className="h-3 w-3" />
+              {EMAIL}
             </a>
             <div className="flex gap-3">
               {SOCIALS.map((social) => (
@@ -202,12 +189,15 @@ const Contact = ({
                   rel="noreferrer"
                   aria-label={social.label}
                   strength={0.45}
-                  className="blur-glass box-content flex h-[52px] w-[52px] items-center justify-center rounded-full border border-white/10 bg-white/5"
+                  className="box-content flex h-[52px] w-[52px] items-center justify-center rounded-full border border-pb-linha bg-pb-superficie"
                 >
                   <img src={social.icon} alt="" className={social.iconClass} />
                 </MagneticButton>
               ))}
             </div>
+            <p className="m-0 mt-4 text-[clamp(24px,2.4vw,32px)] font-extrabold tracking-[-0.03em] text-pb-texto">
+              <Bordao texto={MARCA.bordao} />
+            </p>
           </div>
         </div>
 
@@ -215,7 +205,7 @@ const Contact = ({
           ref={formRef}
           onSubmit={onSubmit}
           data-fade=""
-          className="glass relative flex flex-col gap-7 p-[clamp(24px,3vw,40px)] backdrop-blur-[24px] backdrop-saturate-[1.4]"
+          className="card relative flex flex-col gap-6 p-[clamp(24px,3vw,40px)]"
         >
           <Field label="Nome" name="name" type="text" placeholder="Ex.: Maria Silva" autoComplete="name" required />
           <div className="grid grid-cols-1 gap-7 wide:grid-cols-2">
@@ -235,7 +225,7 @@ const Contact = ({
             name="message"
             multiline
             rows={5}
-            placeholder="Conte um pouco sobre o projeto, o objetivo e o prazo."
+            placeholder={CONTATO.placeholderMensagem}
             required
           />
           <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -249,24 +239,22 @@ const Contact = ({
             type="submit"
             strength={0.15}
             disabled={status === 'sending'}
-            className="flex min-h-14 items-center justify-center gap-3 rounded-lg bg-pf-muted-2 px-5 py-2 text-lg text-white shadow-[0_25px_50px_-12px_#0E0E10] transition-colors hover:bg-[#4A4A5C] disabled:cursor-wait"
+            className="btn btn-slime text-lg disabled:cursor-wait"
           >
             {SUBMIT_LABEL[status]}
             <span className="relative h-3 w-3" aria-hidden="true">
               <img
                 src="/assets/arrow-up.png"
                 alt=""
-                className={`absolute inset-0 h-full w-full brightness-0 invert ${sent ? 'opacity-0' : 'opacity-100'}`}
+                className={`absolute inset-0 h-full w-full brightness-0 ${sent ? 'opacity-0' : 'opacity-100'}`}
               />
-              <img src="/assets/tick.svg" alt="" className={`absolute inset-0 h-full w-full ${sent ? 'opacity-100' : 'opacity-0'}`} />
+              <img src="/assets/tick.svg" alt="" className={`absolute inset-0 h-full w-full brightness-0 ${sent ? 'opacity-100' : 'opacity-0'}`} />
             </span>
           </MagneticButton>
           <div aria-live="polite" className="empty:hidden">
-            {sent && <p className="m-0 text-center text-[15px] text-pf-ping">Sua mensagem foi enviada! Respondo em breve.</p>}
+            {sent && <p className="m-0 text-center text-[15px] font-bold text-pb-verde">{CONTATO.enviado}</p>}
             {status === 'error' && (
-              <p className="m-0 text-center text-[15px] text-[#F87171]">
-                Não consegui enviar sua mensagem. Tente de novo ou me chame por e-mail.
-              </p>
+              <p className="m-0 text-center text-[15px] font-bold text-[#B42318]">{CONTATO.erro}</p>
             )}
           </div>
         </form>

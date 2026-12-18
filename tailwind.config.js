@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+// Cores, fontes e medidas do kit "Verde assinatura" (fonte da verdade:
+// videos_claude/docs/marca/design-system/assets/tokens.css).
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
@@ -8,28 +10,28 @@ export default {
         wide: { raw: '(min-width: 861px) and (min-height: 720px)' },
       },
       fontFamily: {
-        sans: ['General Sans', 'sans-serif'],
+        // Sora nos títulos, Inter no texto, Gorgias (Adobe Fonts, kit zxr0hwq) só em destaques
+        display: ['Sora', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        destaque: ['gorgias', 'Sora', 'serif'],
       },
       colors: {
-        pf: {
-          black: '#010103',
-          surface: '#0E0E10',
-          border: '#1C1C21',
-          'muted-2': '#3A3A49',
-          muted: '#62646C',
-          text: '#AFB0B6',
-          'text-strong': '#E4E4E6',
-          silver: '#D6D9E9',
-          green: '#22C55E',
-          ping: '#4ADE80',
-          logo: '#1A1A1A',
-          indigo: '#6366F1',
-          emerald: '#10B981',
+        pb: {
+          fundo: '#F5F7F2', // fundo padrão, claro
+          superficie: '#FFFFFF', // cartões
+          texto: '#101411', // texto principal, estrela
+          apoio: '#4B544D', // texto secundário
+          linha: '#DCE2D8', // divisórias e contornos
+          sombra: '#E3E8DF', // estrela grande ao fundo
+          slime: '#8CE63C', // órbita, marca-texto, botão. Nunca letra sobre o claro
+          verde: '#1C7A33', // palavra-chave no texto, ".dev"
+          grafite: '#1F2321', // só tecnologia (bastidor)
+          azul: '#2F5BEA', // só contato e cliente
         },
       },
       spacing: {
         gutter: 'clamp(20px,4vw,40px)',
-        section: 'clamp(112px,14vw,176px)',
+        section: 'clamp(96px,12vw,160px)',
         'section-end': 'clamp(80px,10vw,120px)',
         card: 'clamp(22px,2.6vw,36px)',
       },

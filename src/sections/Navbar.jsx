@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { NAV } from '../constants/portfolio';
+import { NAV, NAV_CTA, EMAIL } from '../constants/portfolio';
 import { gsap, ScrollTrigger, useGSAP, matches, REDUCE, WIDE } from '../lib/gsap';
 import { useBrasiliaClock } from '../hooks/useBrasiliaClock';
 import { useLenisInstance } from '../hooks/useLenis';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import MagneticButton from '../components/ui/MagneticButton';
-import Ping from '../components/ui/Ping';
-
-const EMAIL = 'pborela2014@gmail.com';
+import { Assinatura } from '../components/brand/Logo';
 
 const Navbar = ({ path }) => {
   const rootRef = useRef(null);
@@ -107,21 +105,22 @@ const Navbar = ({ path }) => {
         <div
           ref={bgRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -bottom-6 top-0 bg-gradient-to-b from-[rgba(1,1,3,0.92)] to-[rgba(1,1,3,0)] opacity-0"
+          className="pointer-events-none absolute inset-0 border-b border-pb-linha bg-pb-fundo/90 opacity-0 backdrop-blur-[12px]"
         />
         <div className="relative mx-auto grid max-w-site grid-cols-[minmax(0,1fr)_auto] items-center gap-4 wide:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
           <MagneticButton
             href="/#home"
             strength={0.25}
             onClick={closeMenu}
-            className="flex items-center gap-2.5 justify-self-start whitespace-nowrap text-xl font-bold text-[#A3A3A3] transition-colors hover:text-white"
+            aria-label="pedroborela.dev, início"
+            className="flex items-center justify-self-start whitespace-nowrap"
           >
-            Pedro Borela
+            <Assinatura className="text-[19px]" iconClass="h-8 w-8" />
           </MagneticButton>
 
           <nav
             aria-label="Principal"
-            className="blur-glass-sat hidden items-center gap-0.5 rounded-full border border-white/[0.08] bg-white/[0.04] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] wide:flex"
+            className="hidden items-center gap-0.5 rounded-full border border-pb-linha bg-pb-superficie p-1.5 wide:flex"
           >
             {NAV.map((link) => (
               <a
@@ -130,13 +129,13 @@ const Navbar = ({ path }) => {
                 aria-current={link.href === path ? 'page' : undefined}
                 onMouseEnter={(e) => roll(e, -100)}
                 onMouseLeave={(e) => roll(e, 0)}
-                className="block rounded-full px-4 py-2 text-[15px] text-[#A3A3A3] transition-colors hover:bg-white/[0.06] aria-[current=page]:bg-white/[0.06] aria-[current=page]:text-white"
+                className="block rounded-full px-4 py-2 text-[15px] text-pb-apoio transition-colors hover:bg-pb-fundo aria-[current=page]:bg-pb-fundo aria-[current=page]:text-pb-texto"
               >
                 <span className="relative block h-[1.25em] overflow-hidden leading-[1.25em]">
                   <span data-roll="" className="block">
                     {link.name}
                   </span>
-                  <span data-roll="" aria-hidden="true" className="absolute left-0 top-full block text-white">
+                  <span data-roll="" aria-hidden="true" className="absolute left-0 top-full block text-pb-texto">
                     {link.name}
                   </span>
                 </span>
@@ -145,16 +144,12 @@ const Navbar = ({ path }) => {
           </nav>
 
           <div className="flex items-center gap-5 justify-self-end">
-            <span className="hidden gap-1.5 text-sm text-pf-muted tabular-nums wide:flex">
-              Manhuaçu <span className="text-pf-text">{time}</span>
-            </span>
             <MagneticButton
               href="#contact"
               strength={0.3}
-              className="blur-glass hidden items-center gap-2.5 rounded-md border border-white/10 bg-white/5 px-4 py-2.5 text-[15px] text-white wide:flex"
+              className="btn btn-slime hidden min-h-0 px-4 py-2.5 text-[15px] wide:inline-flex"
             >
-              <Ping size={8} />
-              Vamos conversar
+              {NAV_CTA}
             </MagneticButton>
             <button
               ref={burgerRef}
@@ -163,10 +158,10 @@ const Navbar = ({ path }) => {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Fechar menu' : 'Abrir menu'}
-              className="blur-glass relative flex h-11 w-11 items-center justify-center rounded-md border border-white/10 bg-white/5 wide:hidden"
+              className="relative flex h-11 w-11 items-center justify-center rounded-md border border-pb-linha bg-pb-superficie wide:hidden"
             >
-              <span data-burger="top" aria-hidden="true" className="absolute h-[1.5px] w-[18px] bg-white" />
-              <span data-burger="bottom" aria-hidden="true" className="absolute h-[1.5px] w-[18px] bg-white" />
+              <span data-burger="top" aria-hidden="true" className="absolute h-[1.5px] w-[18px] bg-pb-texto" />
+              <span data-burger="bottom" aria-hidden="true" className="absolute h-[1.5px] w-[18px] bg-pb-texto" />
             </button>
           </div>
         </div>
@@ -176,16 +171,16 @@ const Navbar = ({ path }) => {
         ref={menuRef}
         id="mobile-menu"
         inert={!open}
-        className="invisible fixed inset-0 z-[49] flex flex-col justify-between overflow-y-auto bg-pf-black/95 px-gutter pb-8 pt-28 backdrop-blur-[20px] [clip-path:inset(0%_0%_100%_0%)] wide:hidden"
+        className="invisible fixed inset-0 z-[49] flex flex-col justify-between overflow-y-auto bg-pb-fundo px-gutter pb-8 pt-28 [clip-path:inset(0%_0%_100%_0%)] wide:hidden"
       >
         <nav aria-label="Menu">
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
-            {NAV.map((link, i) => (
-              <li key={link.href} className="overflow-hidden border-b border-pf-border">
+            {[...NAV, { name: 'Contato', href: '#contact' }].map((link, i) => (
+              <li key={link.href} className="overflow-hidden border-b border-pb-linha">
                 <a href={link.href} onClick={closeMenu} aria-current={link.href === path ? 'page' : undefined} className="block py-3">
                   <span data-menu-line="" className="flex items-baseline gap-4">
-                    <span className="w-6 shrink-0 text-sm text-pf-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="text-silver text-[clamp(40px,11vw,64px)] font-semibold leading-[1.05] tracking-[-0.04em]">
+                    <span className="w-6 shrink-0 text-sm text-pb-apoio tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-display text-[clamp(40px,11vw,64px)] font-extrabold leading-[1.05] tracking-[-0.04em] text-pb-texto">
                       {link.name}
                     </span>
                   </span>
@@ -196,21 +191,20 @@ const Navbar = ({ path }) => {
         </nav>
 
         <div data-menu-foot="" className="mt-10 flex flex-col gap-6">
-          <div className="flex flex-wrap justify-between gap-3 text-[15px] text-pf-muted">
+          <div className="flex flex-wrap justify-between gap-3 text-[15px] text-pb-apoio">
             <span>
-              Manhuaçu, MG · <span className="text-pf-text tabular-nums">{time}</span>
+              Manhuaçu, MG · <span className="text-pb-texto tabular-nums">{time}</span>
             </span>
-            <a href={`mailto:${EMAIL}`} className="text-pf-text transition-colors hover:text-white">
+            <a href={`mailto:${EMAIL}`} className="text-pb-azul transition-colors hover:text-pb-texto">
               {EMAIL}
             </a>
           </div>
           <a
             href="#contact"
             onClick={closeMenu}
-            className="blur-glass-sat flex items-center justify-center gap-3 rounded-md border border-white/[0.12] bg-white/[0.06] px-6 py-4 text-base text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+            className="btn btn-slime w-full"
           >
-            <Ping size={10} />
-            Vamos conversar
+            {NAV_CTA}
           </a>
         </div>
       </div>

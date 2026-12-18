@@ -1,36 +1,36 @@
 @import 'lenis/dist/lenis.css';
 
-/* General Sans (Fontshare, ITF Free Font License), servida localmente */
+/* Sora (títulos) e Inter (texto), servidas localmente. Gorgias vem do Adobe Fonts (index.html). */
 @font-face {
-  font-family: 'General Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/GeneralSans-400.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'General Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/GeneralSans-500.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'General Sans';
+  font-family: 'Sora';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('/fonts/GeneralSans-600.woff2') format('woff2');
+  src: url('/fonts/Sora-600.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'General Sans';
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/Sora-800.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Inter-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/GeneralSans-700.woff2') format('woff2');
+  src: url('/fonts/Inter-700.woff2') format('woff2');
 }
 
 @tailwind base;
@@ -41,23 +41,26 @@
   html,
   body {
     margin: 0;
-    background: #010103;
+    background: #f5f7f2;
   }
 
-  /* O protótipo usa o line-height padrão do navegador */
   html {
     line-height: normal;
-    /* Reserva a barra de rolagem: o layout não pula quando o Lenis para durante o loader */
     scrollbar-gutter: stable;
   }
 
-  /* O lenis.css usa overflow: clip, que ignora o scrollbar-gutter */
   html.lenis.lenis-stopped {
     overflow: hidden;
   }
 
   body {
-    @apply font-sans text-pf-text antialiased;
+    @apply font-sans text-pb-apoio antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-pb-texto;
   }
 
   html.pb-cursor,
@@ -66,60 +69,76 @@
   }
 
   ::selection {
-    background: #d6d9e9;
-    color: #010103;
+    background: #8ce63c;
+    color: #101411;
   }
 
   :focus-visible {
-    outline: 2px solid #d6d9e9;
+    outline: 2px solid #2f5bea;
     outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* Card glass padrão (bento, formulário) */
-  .glass {
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(20px) saturate(140%);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    border-radius: 8px;
+  /* Cartão branco do kit: superfície, linha e sombra curta */
+  .card {
+    background: #ffffff;
+    border: 1px solid #dce2d8;
+    border-radius: 12px;
+    box-shadow: 0 1px 0 rgba(16, 20, 17, 0.04), 0 24px 48px -32px rgba(16, 20, 17, 0.18);
   }
 
-  /* Brilho interno que segue o mouse (--mx/--my vêm do useTilt) */
-  .glass-glow {
+  /* Marca-texto verde atrás da palavra (o verde vivo nunca vira letra sobre o claro) */
+  .marca-texto {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+  }
+
+  .marca-texto > [data-marca] {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      var(--glow-size, 420px) circle at var(--mx, 50%) var(--my, -30%),
-      rgba(255, 255, 255, var(--glow-alpha, 0.07)),
-      transparent 45%
-    );
+    z-index: -1;
+    left: -0.06em;
+    right: -0.08em;
+    bottom: 0.08em;
+    height: 0.42em;
+    background: #8ce63c;
+    border-radius: 0.06em;
+    transform-origin: left center;
   }
 
-  /* Gradiente prata com corte seco dos títulos */
-  .text-silver {
-    background: linear-gradient(to right, #bec1cf 60%, #d5d8ea 60%, #d5d8ea 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* Botões do kit */
+  .btn {
+    display: inline-flex;
+    min-height: 56px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 10px;
+    padding: 0 24px;
+    font-family: Inter, sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
   }
 
-  .text-outline {
-    color: transparent;
-    -webkit-text-stroke: 1px #62646c;
+  .btn-slime {
+    background: #8ce63c;
+    color: #101411;
   }
 
-  .blur-glass {
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+  .btn-slime:hover {
+    background: #a6f05f;
   }
 
-  .blur-glass-sat {
-    backdrop-filter: blur(20px) saturate(140%);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
+  .btn-linha {
+    border: 1px solid #101411;
+    color: #101411;
+  }
+
+  .btn-linha:hover {
+    background: #101411;
+    color: #f5f7f2;
   }
 
   /* Projetos: largura do card no scroll horizontal */
@@ -151,31 +170,10 @@
 }
 
 /* Modo leve (html.gpu-lite, ver src/lib/gpuLite.js): Safari e Chrome no iPhone/iPad.
-   Neles a aba trava com tela preta e derruba o navegador: cada backdrop-filter e cada blur() grande
-   vira uma camada de GPU, e com ~90 vidros (36 na faixa da Stack, que anda sem parar), os orbs
-   animados e a bolha 3D o processo de GPU, dividido com as outras abas, estoura a memória.
-   Os navegadores internos do Instagram e do app do Google seguem com todos os efeitos.
-   Sobre o fundo quase preto o desfoque mal aparece, então sai; os brilhos viram gradiente por máscara. */
+   Sem desfoque de fundo nem filtros grandes, que viram camadas de GPU e derrubavam a aba. */
 html.gpu-lite *,
 html.gpu-lite *::before,
 html.gpu-lite *::after {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-}
-
-html.gpu-lite [data-orb],
-html.gpu-lite [data-glow] {
-  filter: none !important;
-  -webkit-mask-image: radial-gradient(closest-side, rgba(0, 0, 0, var(--glow-peak)), transparent);
-  mask-image: radial-gradient(closest-side, rgba(0, 0, 0, var(--glow-peak)), transparent);
-}
-
-html.gpu-lite [data-orb] {
-  --glow-peak: 0.35;
-  scale: 2; /* o GSAP incorpora esse scale ao transform quando anima o orb */
-}
-
-html.gpu-lite [data-glow] {
-  --glow-peak: 0.6;
-  scale: 1.6;
 }

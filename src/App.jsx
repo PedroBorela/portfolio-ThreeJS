@@ -1,20 +1,20 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ScrollTrigger, queueRefresh, FINE, REDUCE } from './lib/gsap';
 import { ROUTES, navigate, resolveRoute, usePath } from './lib/router';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { LenisContext, useLenis, scrollToTarget } from './hooks/useLenis';
-import Loader from './components/ui/Loader';
 import Cursor from './components/ui/Cursor';
 import Background from './components/ui/Background';
 import Navbar from './sections/Navbar';
 import Hero from './sections/Hero';
 import MarqueeBand from './sections/MarqueeBand';
-import About from './sections/About';
+import Crenca from './sections/Crenca';
+import Dor from './sections/Dor';
+import Oferta from './sections/Oferta';
 import Projects from './sections/Projects';
 import OtherProjects from './sections/OtherProjects';
-import ServicesCta from './sections/ServicesCta';
-import Stack from './sections/Stack';
-import Experience from './sections/Experience';
+import Processo from './sections/Processo';
+import About from './sections/About';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 import Services from './pages/Services';
@@ -23,23 +23,18 @@ const App = () => {
   const reduceMotion = useMediaQuery(REDUCE);
   const finePointer = useMediaQuery(FINE);
   const rootRef = useRef(null);
-  const orbRef = useRef(null);
   const pendingHash = useRef(null);
   const path = resolveRoute(usePath());
 
-  // Com prefers-reduced-motion não há loader, Lenis nem cursor customizado
-  const [loading, setLoading] = useState(!reduceMotion);
-  const [revealed, setRevealed] = useState(reduceMotion);
+  // Sem tela de carregamento: o topo anima assim que a página monta.
+  // Com prefers-reduced-motion não há Lenis nem cursor customizado.
+  const [revealed, setRevealed] = useState(false);
   const lenis = useLenis(!reduceMotion);
 
-  const reveal = useCallback(() => setRevealed(true), []);
-  const finishLoading = useCallback(() => setLoading(false), []);
-
   useEffect(() => {
-    if (!lenis) return;
-    if (loading) lenis.stop();
-    else lenis.start();
-  }, [lenis, loading]);
+    const raf = requestAnimationFrame(() => setRevealed(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   // Recalcula o ScrollTrigger depois de fontes e imagens
   useEffect(() => {
@@ -77,7 +72,7 @@ const App = () => {
     return () => cancelAnimationFrame(raf);
   }, [path, lenis]);
 
-  // Links internos: âncoras rolam com Lenis e caminhos (/servicos, /#about) trocam de página sem recarregar
+  // Links internos: âncoras rolam com Lenis e caminhos (/servicos, /#oferta) trocam de página sem recarregar
   const onLinkClick = (e) => {
     const link = e.target instanceof Element ? e.target.closest('a[href]') : null;
     if (!link || link.target === '_blank' || e.defaultPrevented || e.button !== 0) return;
@@ -101,24 +96,24 @@ const App = () => {
 
   return (
     <LenisContext.Provider value={lenis}>
-      <div ref={rootRef} onClick={onLinkClick} className="relative min-h-screen overflow-x-clip bg-pf-black text-pf-text">
-        {loading && <Loader onReveal={reveal} onDone={finishLoading} />}
+      <div ref={rootRef} onClick={onLinkClick} className="relative min-h-screen overflow-x-clip bg-pb-fundo text-pb-apoio">
         {finePointer && !reduceMotion && <Cursor />}
-        <Background orbRef={orbRef} />
+        <Background />
         <Navbar path={path} />
         <main className="relative z-[1]">
           {path === ROUTES.services ? (
             <Services revealed={revealed} />
           ) : (
             <>
-              <Hero revealed={revealed} reduceMotion={reduceMotion} />
+              <Hero revealed={revealed} />
               <MarqueeBand />
-              <About />
-              <Projects orbRef={orbRef} />
+              <Crenca />
+              <Dor />
+              <Oferta />
+              <Projects />
               <OtherProjects />
-              <ServicesCta />
-              <Stack />
-              <Experience />
+              <Processo />
+              <About />
               <Contact />
             </>
           )}

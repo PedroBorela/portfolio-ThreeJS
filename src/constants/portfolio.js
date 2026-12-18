@@ -1,128 +1,261 @@
-// Dados extraídos do protótipo Portfolio v2. Caminhos já relativos a /public.
-export const T = {
-  react: { name: 'React', path: '/assets/tech/react.svg' },
-  next: { name: 'Next.js', path: '/assets/tech/nextdotjs.svg' },
-  ts: { name: 'TypeScript', path: '/assets/tech/typescript.svg' },
-  js: { name: 'JavaScript', path: '/assets/tech/javascript.svg' },
-  tailwind: { name: 'TailwindCSS', path: '/assets/tech/tailwindcss.svg' },
-  node: { name: 'Node.js', path: '/assets/tech/nodedotjs.svg' },
-  express: { name: 'Express', path: '/assets/tech/express.svg' },
-  supabase: { name: 'Supabase', path: '/assets/tech/supabase.svg' },
-  postgres: { name: 'PostgreSQL', path: '/assets/tech/postgresql.svg' },
-  vite: { name: 'Vite', path: '/assets/tech/vite.svg' },
-  gsap: { name: 'GSAP', path: '/assets/tech/greensock.svg' },
-  three: { name: 'Three.js', path: '/assets/tech/threedotjs.svg' },
-  python: { name: 'Python', path: '/assets/tech/python.svg' },
-  cloudflare: { name: 'Cloudflare', path: '/assets/tech/cloudflare.svg' },
-  vercel: { name: 'Vercel', path: '/assets/tech/vercel.svg' },
-  actions: { name: 'GitHub Actions', path: '/assets/tech/githubactions.svg' },
-  shadcn: { name: 'shadcn/ui', path: '/assets/tech/shadcnui.svg' },
-  figma: { name: 'Figma', path: '/assets/tech/figma.svg' },
-  html: { name: 'HTML5', path: '/assets/tech/html5.svg' },
-  css: { name: 'CSS', path: '/assets/tech/css.svg' },
-  astro: { name: 'Astro', path: '/assets/tech/astro.svg' },
+// Todo o texto do site mora neste arquivo: troque aqui e o site inteiro acompanha.
+// Voz: "Negócio bom merece ser achado". Vende o resultado, não o método; sem promessa,
+// sem número inventado. Caminhos de imagem são relativos a /public.
+
+export const EMAIL = 'pborela2014@gmail.com';
+export const INSTAGRAM = { handle: '@pedroborela.dev', href: 'https://instagram.com/pedroborela.dev' };
+export const LINKEDIN = 'https://www.linkedin.com/in/pedro-borela-25b421250/';
+export const GITHUB = 'https://github.com/PedroBorela';
+
+// Frases da marca, usadas em mais de um lugar
+export const MARCA = {
+  bandeira: 'Negócio bom merece ser achado.',
+  crenca: 'Aparecer na internet não é luxo de empresa grande: é direito de todo negócio bom.',
+  apoio: 'Se o seu negócio é bom, o problema não é você. É que as pessoas não te acham.',
+  bordao: 'Eu mostro funcionando.',
+  dor: 'Não sei se isso traz cliente ou se é dinheiro jogado fora.',
 };
 
-// Links com caminho levam à home (/#about) ou à página de serviços; "#contact" fica na página atual,
-// porque as duas têm formulário.
+// Links com caminho levam à home; "#contact" fica na página atual, porque as duas têm formulário.
 export const NAV = [
+  { name: 'Oferta', href: '/#oferta' },
+  { name: 'Cases', href: '/#cases' },
+  { name: 'Como funciona', href: '/#processo' },
   { name: 'Sobre', href: '/#about' },
-  { name: 'Projetos', href: '/#projects' },
   { name: 'Serviços', href: '/servicos' },
-  { name: 'Stack', href: '/#stack' },
-  { name: 'Experiência', href: '/#work' },
-  { name: 'Contato', href: '#contact' },
 ];
+export const NAV_CTA = 'Quero ser achado';
+
+export const HERO = {
+  kicker: 'Site e perfil no Google para negócio local',
+  lugar: 'Manhuaçu, MG',
+  // A palavra entre [colchetes] ganha o marca-texto verde
+  titulo: ['Negócio bom', 'merece ser', '[achado.]'],
+  ctaPrincipal: 'Quero ser achado',
+  ctaSecundario: 'Ver cases',
+};
+
+// Faixa que corre entre o topo e a crença: o que entra na oferta de entrada
+export const MARQUEE = ['Site rápido no celular', 'Perfil no Google', 'Botão para o WhatsApp', 'Endereço no mapa', 'Fotos e horário', 'No seu domínio'];
+
+export const CRENCA = {
+  label: 'No que eu acredito',
+  // A palavra-chave fica em verde legível
+  destaque: 'direito',
+};
+
+export const DOR = {
+  labelDuvida: 'A dúvida',
+  legenda: 'É uma pergunta justa. Quem paga por um site tem o direito de saber se ele funciona.',
+  labelResposta: 'A resposta',
+  texto:
+    'Antes de ir pro ar, você vê o seu site pronto e ajusta comigo. Depois que ele está no ar, eu te mostro de onde as pessoas estão chegando: as ligações, os pedidos de rota e as mensagens que vêm pelo Google e pelo site.',
+};
+
+export const OFERTA = {
+  label: 'Oferta de entrada',
+  titulo: ['Comece por onde', 'o cliente procura.'],
+  intro: 'Quem precisa de um serviço perto de casa procura no Google e no celular. É ali que o seu negócio tem que estar.',
+  servicoId: 'site-google',
+  nome: 'Site + perfil no Google',
+  publico: 'Para negócio local',
+  resumo: 'O seu negócio aparece para quem está procurando, com o caminho certo até você.',
+  inclui: [
+    'Site rápido, pensado primeiro para o celular',
+    'Botão que leva direto para o seu WhatsApp',
+    'Perfil da empresa no Google com endereço, horário, fotos e link para o site',
+    'Publicado no seu domínio, com HTTPS',
+    'Você vê tudo funcionando antes e depois de ir pro ar',
+  ],
+  cta: 'Quero o meu',
+  nota: 'Orçamento sob medida para cada negócio',
+  cresceLabel: 'Quando o negócio cresce',
+  cresce: [
+    { titulo: 'Site ou loja sob medida', texto: 'Visual feito para a sua marca, catálogo e venda online.', exemplo: 'Natureza em Flores' },
+    { titulo: 'Vídeos para o Instagram', texto: 'Vídeos que fazem o dedo parar no seu post.' },
+    {
+      titulo: 'Sistema sob medida',
+      texto: 'Para a operação que cresceu além da planilha. Exemplo: o FloriEntregas, sistema de pedidos, produção e entregas para floriculturas.',
+    },
+  ],
+  linkServicos: 'Ver os serviços em detalhe',
+};
+
+export const CASES = {
+  label: 'Cases',
+  titulo: ['Negócios que', 'já estão no ar'],
+  intro: 'Sites de negócios reais, de uma floricultura a uma contabilidade. Clique para ver cada um funcionando.',
+  verProjeto: 'Ver funcionando',
+};
 
 export const FEATURED = [
-  { n: '01', kind: 'Landing page · TikTok Shop', title: 'Trilha Fashion', desc: 'Landing page do programa oficial de aceleração do TikTok Shop para sellers de moda.', href: 'https://trilhafashion.com.br', domain: 'trilhafashion.com.br', img: '/textures/project/trilhafashion.webp', accent: '#FE2C55', tags: [T.next, T.react, T.tailwind, T.vercel] },
-  { n: '02', kind: 'Loja online · Floricultura', title: 'Natureza em Flores', desc: 'Loja online da floricultura Natureza em Flores, com catálogo de buquês e presentes, carrinho, pagamento com Pix ou cartão e escolha do dia da entrega.', href: 'https://naturezaemflores.com.br', domain: 'naturezaemflores.com.br', img: '/textures/project/natureza-em-flores.webp', accent: '#E98300', tags: [T.next, T.react, T.tailwind, T.supabase] },
-  { n: '03', kind: 'Sistema interno · Origenow', title: 'Consulta em Massa TTS', desc: 'Sistema de pesquisa e analytics para marketplaces, usado pelo time de inteligência comercial da Origenow.', href: 'https://analytics.origenow.com.br', domain: 'analytics.origenow.com.br', img: '/textures/project/consulta-tts-home.webp', accent: '#6366F1', tags: [T.next, T.node, T.postgres, T.tailwind] },
-  { n: '04', kind: 'Institucional e catálogo', title: 'A Constrular', desc: 'Site institucional e catálogo de uma distribuidora de materiais de construção de Manhuaçu, com seis unidades na região.', href: 'https://aconstrular.com.br', domain: 'aconstrular.com.br', img: '/textures/project/constrular.png', accent: '#F59E0B', tags: [T.next, T.react, T.tailwind, T.vercel] },
-  { n: '05', kind: 'Contabilidade para e-commerce', title: 'ContMinas', desc: 'Site de uma contabilidade especializada em vendedores da Amazon e do Mercado Livre, com SEO técnico e performance.', href: 'https://soucontminas.com.br', domain: 'soucontminas.com.br', img: '/textures/project/contminas.png', accent: '#10B981', tags: [T.next, T.react, T.tailwind, T.vercel] },
-  { n: '06', kind: 'Saúde e bem-estar', title: 'Natureza em Cura', desc: 'Site de um espaço de yoga, meditação, psicologia e terapias integrativas, com agendamento de atendimentos.', href: 'https://www.naturezaemcura.com.br', domain: 'naturezaemcura.com.br', img: '/textures/project/naturezaemcura.webp', accent: '#65A30D', tags: [T.next, T.react, T.tailwind, T.vercel] },
-  { n: '07', kind: 'Campanha · Deputado Federal RJ', title: 'André Português 1080', desc: 'Site de campanha com propostas, notícias, agenda, vídeos e recursos de acessibilidade como VLibras.', href: 'https://andreportugues.org', domain: 'andreportugues.org', img: '/textures/project/andreportugues.webp', accent: '#2563EB', tags: [T.html, T.css, T.js, T.tailwind] },
-];
-
-export const OTHERS = [
-  { n: '08', title: 'LisoControl', kind: 'Finanças para universitários', href: 'https://projetointerdisciplinar-production.up.railway.app/', img: '/textures/project/lisocontrol-site.png', tags: [T.react, T.ts, T.supabase, T.vite] },
-  { n: '09', title: 'Memória Sineira MG', kind: 'Acervo digital · UFV', href: 'https://memoria-sineira-mg-production.up.railway.app/', img: '/textures/project/memoria-sineira-site.png', tags: [T.next, T.ts, T.cloudflare, T.tailwind] },
-  { n: '10', title: 'CoffeaWiki', kind: 'Catálogo de cultivares de café', href: 'https://coffea-wiki.vercel.app', img: '/textures/project/coffeawiki.png', tags: [T.react, T.vite, T.tailwind, T.js] },
-  { n: '11', title: 'GSAP Motion Lab', kind: 'Laboratório de animações', href: 'https://curso-gsap.vercel.app/', img: '/textures/project/gsap-lab-site.png', tags: [T.gsap, T.js, T.three, T.vite] },
-];
-
-export const GROUPS = [
-  { n: '01', title: 'Front-end', description: 'Desenvolvimento de interfaces e animações web.', items: [T.react, T.next, T.ts, T.js, T.tailwind, T.gsap, T.three, T.shadcn] },
-  { n: '02', title: 'Back-end e dados', description: 'APIs, bancos de dados e integrações entre sistemas.', items: [T.node, T.express, T.postgres, T.supabase, T.python] },
-  { n: '03', title: 'Build e deploy', description: 'Ferramentas de desenvolvimento, versionamento e deploy.', items: [T.vite, T.vercel, T.cloudflare, T.actions, T.figma] },
-];
-
-export const EXPS = [
-  { name: 'Origenow', pos: 'Desenvolvimento full-stack', duration: '2026 até hoje', icon: '/assets/logos/origenow.webp', title: 'Desenvolvo sistemas internos, integrações de APIs e webhooks, além de sites e landing pages para clientes de e-commerce e marketplaces.' },
-  { name: 'Natureza em Flores', pos: 'Marketing e desenvolvimento de produto interno', duration: '2024 até hoje', icon: '/assets/logos/natureza-em-flores.png', title: 'Atuo no marketing da empresa e desenvolvo um sistema interno para organizar pedidos, estoque e entregas.' },
-  { name: 'IF Sudeste MG, Campus Manhuaçu', pos: 'Sistemas de Informação e iniciação científica', duration: '2023 até hoje', icon: '/assets/logos/if-sudeste-mg-vertical.svg', logoBg: 'bg-white', title: 'Sou graduando em Sistemas de Informação e bolsista de iniciação científica. Participei de pesquisas sobre jogos digitais aplicados ao ensino de inglês e do desenvolvimento de uma plataforma de realidade virtual, apresentada em Salvador. Na disciplina de Engenharia de Software III, desenvolvi um projeto sobre geração de cenários Gherkin com modelos de linguagem. Também participei da OBI no nível sênior e obtive o 3º lugar em Extensão no V ENEPE.' },
-];
-
-export const MARQUEE = ['Sistemas internos', 'Integrações e APIs', 'Sites e landing pages', 'Dados e analytics', 'Interfaces 3D', 'E-commerce e marketplaces'];
-export const MANIFESTO = 'Sou desenvolvedor full-stack em Manhuaçu, MG. Na Origenow, construo sistemas internos, integrações de APIs e webhooks, e sites para e-commerce e marketplaces. Do banco de dados à última micro-interação.'.split(' ');
-
-
-// Página /servicos. `cases` aponta para títulos de FEATURED.
-export const SERVICES = [
   {
-    id: 'lp-basica',
     n: '01',
-    name: 'Landing page básica',
-    tagline: 'Uma página clara, rápida e bem-feita para começar a vender online.',
-    idealFor: 'Profissionais liberais, negócios locais e lançamentos simples.',
-    includes: [
-      'Página única com até 6 seções',
-      'Layout responsivo, pensado primeiro para o celular',
-      'Botão de WhatsApp e formulário de contato',
-      'SEO básico: título, descrição e prévia ao compartilhar',
-      'Publicação no seu domínio, com HTTPS',
-    ],
-    cases: [],
+    kind: 'Loja online · Floricultura',
+    title: 'Natureza em Flores',
+    desc: 'Floricultura em Manhuaçu. Loja online com catálogo de buquês e presentes, pagamento com Pix ou cartão e escolha do dia da entrega.',
+    href: 'https://naturezaemflores.com.br',
+    domain: 'naturezaemflores.com.br',
+    img: '/textures/project/natureza-em-flores.webp',
   },
   {
-    id: 'lp-premium',
     n: '02',
-    name: 'Landing page premium',
-    tagline: 'Design exclusivo e uma experiência que faz a sua marca ser lembrada.',
-    idealFor: 'Lançamentos, infoprodutos, artistas e marcas que vendem pela experiência.',
-    includes: [
-      'Design criado do zero para a sua marca',
-      'Animações e interações sob medida (GSAP, 3D, som)',
-      'Estrutura de página pensada para conversão',
-      'Integrações: analytics, pixel, CRM, checkout e WhatsApp',
-      'Performance e SEO técnico',
-    ],
-    cases: ['Natureza em Flores', 'Trilha Fashion'],
+    kind: 'Site · Saúde e bem-estar',
+    title: 'Natureza em Cura',
+    desc: 'Espaço de yoga, meditação, psicologia e terapias integrativas. Site com os atendimentos e o agendamento.',
+    href: 'https://www.naturezaemcura.com.br',
+    domain: 'naturezaemcura.com.br',
+    img: '/textures/project/naturezaemcura.webp',
+  },
+  {
+    n: '03',
+    kind: 'Institucional e catálogo',
+    title: 'A Constrular',
+    desc: 'Distribuidora de materiais de construção de Manhuaçu, com seis unidades na região. Site institucional com o catálogo.',
+    href: 'https://aconstrular.com.br',
+    domain: 'aconstrular.com.br',
+    img: '/textures/project/constrular.png',
+  },
+  {
+    n: '04',
+    kind: 'Contabilidade',
+    title: 'ContMinas',
+    desc: 'Contabilidade especializada em quem vende na Amazon e no Mercado Livre. Site rápido, feito para ser encontrado na busca.',
+    href: 'https://soucontminas.com.br',
+    domain: 'soucontminas.com.br',
+    img: '/textures/project/contminas.png',
+  },
+  {
+    n: '05',
+    kind: 'Landing page',
+    title: 'Trilha Fashion',
+    desc: 'Página do programa oficial de aceleração do TikTok Shop para quem vende moda.',
+    href: 'https://trilhafashion.com.br',
+    domain: 'trilhafashion.com.br',
+    img: '/textures/project/trilhafashion.webp',
+  },
+  {
+    n: '06',
+    kind: 'Campanha eleitoral',
+    title: 'André Português 1080',
+    desc: 'Site de campanha com propostas, notícias, agenda, vídeos e recursos de acessibilidade como VLibras.',
+    href: 'https://andreportugues.org',
+    domain: 'andreportugues.org',
+    img: '/textures/project/andreportugues.webp',
+  },
+];
+
+export const OTHERS_COPY = { titulo: 'Estudos e pesquisa', legenda: 'Projetos acadêmicos e laboratórios' };
+export const OTHERS = [
+  { n: '07', title: 'LisoControl', kind: 'Finanças para universitários', href: 'https://projetointerdisciplinar-production.up.railway.app/', img: '/textures/project/lisocontrol-site.png' },
+  { n: '08', title: 'Memória Sineira MG', kind: 'Acervo digital · UFV', href: 'https://memoria-sineira-mg-production.up.railway.app/', img: '/textures/project/memoria-sineira-site.png' },
+  { n: '09', title: 'CoffeaWiki', kind: 'Catálogo de cultivares de café', href: 'https://coffea-wiki.vercel.app', img: '/textures/project/coffeawiki.png' },
+  { n: '10', title: 'GSAP Motion Lab', kind: 'Laboratório de animações', href: 'https://curso-gsap.vercel.app/', img: '/textures/project/gsap-lab-site.png' },
+];
+
+export const PROCESSO = {
+  label: 'Como funciona',
+  titulo: ['Do primeiro contato', 'ao seu negócio no ar'],
+};
+export const PROCESS = [
+  {
+    n: '01',
+    title: 'Conversa',
+    desc: 'Você me conta como o seu negócio funciona e quem quer alcançar. Depois eu mando por escrito o que entra, o prazo e o investimento.',
+  },
+  { n: '02', title: 'Você vê antes', desc: 'Eu mostro como vai ficar antes de qualquer coisa ir pro ar.' },
+  { n: '03', title: 'Ajustamos juntos', desc: 'Mexemos no que for preciso até ficar com a cara do seu negócio.' },
+  { n: '04', title: 'No ar e no Google', desc: 'Publico o site no seu domínio, organizo o perfil no Google e te mostro funcionando.' },
+];
+
+export const SOBRE = {
+  label: 'Sobre',
+  titulo: 'Prazer, Pedro Borela.',
+  texto: [
+    'Sou de Manhuaçu, Minas Gerais. Faço sites, vídeos e sistemas para negócios que são bons no que fazem e ainda não aparecem na internet do tamanho que merecem.',
+    'Em Manhuaçu, a gente conversa ao vivo. Fora daqui, por chamada.',
+  ],
+  foto: '/brand/pedro.webp',
+  fotoAlt: 'Foto do Pedro Borela sorrindo',
+};
+
+// Linha discreta de bastidor (grafite = tecnologia): ferramentas e formação, sem empregador
+export const BASTIDOR = {
+  label: 'Bastidor',
+  ferramentas: 'React, Next.js, Node.js, PostgreSQL, Three.js e GSAP',
+  formacao: 'Sistemas de Informação no IF Sudeste MG, com iniciação científica',
+};
+
+export const CONTATO = {
+  label: 'Contato',
+  titulo: ['Vamos fazer o seu', 'negócio ser achado?'],
+  intro: 'Conte um pouco sobre o seu negócio. Eu respondo com os próximos passos.',
+  linkServicos: 'Ver os serviços e o que está incluso',
+  placeholderMensagem: 'O que o seu negócio faz, onde fica e o que você quer resolver.',
+  enviado: 'Sua mensagem foi enviada! Respondo em breve.',
+  erro: 'Não consegui enviar sua mensagem. Tente de novo ou me chame por e-mail.',
+};
+
+// Página /servicos. `cases` aponta para títulos de FEATURED.
+export const SERVICOS_PAGINA = {
+  titulo: ['Seu negócio,', 'achado por quem', 'procura.'],
+  intro: 'Comece pelo site e pelo perfil no Google. Quando o negócio crescer, eu cresço junto: loja, vídeos e sistema.',
+  labelPlanos: 'O que eu faço',
+  labelProcesso: 'Como funciona',
+  labelCases: 'Exemplos no ar',
+  contatoTitulo: ['Vamos começar', 'pelo seu?'],
+  contatoIntro: 'Escolha o serviço, conte um pouco sobre o negócio e eu respondo com os próximos passos. Se preferir, chame por e-mail ou no direct.',
+};
+
+export const SERVICES = [
+  {
+    id: 'site-google',
+    n: '01',
+    name: OFERTA.nome,
+    tagline: OFERTA.resumo,
+    idealFor: 'Negócio local: comércio, profissional liberal, clínica, restaurante, prestador de serviço.',
+    includes: OFERTA.inclui,
+    cases: ['Natureza em Cura', 'A Constrular'],
     featured: true,
   },
   {
-    id: 'sistema',
+    id: 'site-sob-medida',
+    n: '02',
+    name: 'Site ou loja sob medida',
+    tagline: 'Um visual feito do zero para a sua marca, com catálogo e venda online quando fizer sentido.',
+    idealFor: 'Marcas que vendem pela experiência e negócios que querem vender pela internet.',
+    includes: [
+      'Visual criado para a sua marca',
+      'Catálogo, carrinho e pagamento com Pix ou cartão',
+      'Página pensada para levar a pessoa até a compra ou a mensagem',
+      'Integrações com WhatsApp, pagamento e análise de visitas',
+    ],
+    cases: ['Natureza em Flores', 'Trilha Fashion'],
+  },
+  {
+    id: 'video',
     n: '03',
+    name: 'Vídeos para o Instagram',
+    tagline: 'Vídeos que fazem o dedo parar no seu post e mostram o seu negócio do jeito certo.',
+    idealFor: 'Negócios que já estão no Instagram e querem ser lembrados.',
+    includes: ['Roteiro pensado para o seu público', 'Vídeo vertical pronto para postar', 'Legenda na tela'],
+    cases: [],
+  },
+  {
+    id: 'sistema',
+    n: '04',
     name: 'Sistema sob medida',
     tagline: 'Para a operação que cresceu além da planilha.',
-    idealFor: 'Empresas que precisam organizar pedidos, estoque e dados, ou integrar plataformas.',
+    idealFor: 'Negócios que precisam organizar pedidos, estoque, entregas e caixa. Exemplo: o FloriEntregas, feito para floriculturas.',
     includes: [
-      'Painel web com login e níveis de acesso',
-      'Banco de dados PostgreSQL, relatórios e exportações',
-      'Integrações de APIs e webhooks (marketplaces, ERPs, pagamentos)',
-      'Automação de tarefas repetitivas',
-      'Deploy, monitoramento e suporte depois da entrega',
+      'Painel com login e níveis de acesso',
+      'Pedidos, estoque e relatórios num lugar só',
+      'Avisos automáticos por WhatsApp',
+      'Suporte depois da entrega',
     ],
-    cases: ['Consulta em Massa TTS'],
+    cases: [],
   },
 ];
 
 // Opções do campo "Serviço" do formulário
 export const SERVICE_OPTIONS = [...SERVICES.map(({ id, name }) => ({ id, name })), { id: 'outro', name: 'Outro projeto' }];
-
-export const PROCESS = [
-  { n: '01', title: 'Conversa', desc: 'Você me conta o objetivo, o público e o prazo. Pode ser pelo formulário, por WhatsApp ou numa chamada.' },
-  { n: '02', title: 'Proposta', desc: 'Envio por escrito o escopo, o prazo e o investimento, para você decidir com tudo claro.' },
-  { n: '03', title: 'Desenvolvimento', desc: 'Construo com entregas parciais, para você acompanhar e ajustar no caminho.' },
-  { n: '04', title: 'Entrega', desc: 'Publico no seu domínio, mostro como tudo funciona e sigo disponível para ajustes.' },
-];

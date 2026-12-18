@@ -8,8 +8,8 @@ export const ROUTES = {
 };
 
 const TITLES = {
-  [ROUTES.home]: 'Pedro Borela | Desenvolvimento full-stack, dados e interfaces',
-  [ROUTES.services]: 'Serviços | Pedro Borela · Sistemas e landing pages',
+  [ROUTES.home]: 'Pedro Borela | Negócio bom merece ser achado',
+  [ROUTES.services]: 'Serviços | Pedro Borela · Site e perfil no Google para negócio local',
 };
 
 const listeners = new Set();

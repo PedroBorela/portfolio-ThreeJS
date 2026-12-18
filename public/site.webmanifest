@@ -1,5 +1,5 @@
 {
-  "name": "Pedro Borela",
+  "name": "Pedro Borela · pedroborela.dev",
   "short_name": "Pedro Borela",
   "icons": [
     {
@@ -15,7 +15,7 @@
       "purpose": "any maskable"
     }
   ],
-  "theme_color": "#010103",
-  "background_color": "#010103",
+  "theme_color": "#F5F7F2",
+  "background_color": "#F5F7F2",
   "display": "standalone"
 }
