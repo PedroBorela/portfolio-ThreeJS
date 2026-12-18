@@ -146,8 +146,18 @@
     transform-origin: left center;
   }
 
+  /* No escuro o texto vira #101411 para ler sobre o slime; por isso a faixa cobre a palavra inteira,
+     senão a metade de cima das letras some no fundo escuro */
   :root[data-tema='escuro'] .marca-texto {
     color: #101411;
+  }
+
+  :root[data-tema='escuro'] .marca-texto > [data-marca] {
+    left: -0.08em;
+    right: -0.1em;
+    bottom: 0.02em;
+    height: 0.86em;
+    border-radius: 0.08em;
   }
 
   /* Ícones raster pretos: ficam pretos no claro e claros no escuro */
