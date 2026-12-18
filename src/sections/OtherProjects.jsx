@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { OTHERS, OTHERS_COPY } from '../constants/portfolio';
-import { gsap, useGSAP, batchFade, matches, FINE, MOTION } from '../lib/gsap';
+import { gsap, useGSAP, revelar, matches, FINE, MOTION } from '../lib/gsap';
+import Cabeca from '../components/ui/Cabeca';
 
 const OtherProjects = () => {
   const rootRef = useRef(null);
@@ -11,7 +12,7 @@ const OtherProjects = () => {
   const { contextSafe } = useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(MOTION, () => batchFade(rootRef.current));
+      mm.add(MOTION, () => revelar(rootRef.current));
 
       // Preview de 380px que segue o mouse (quickTo 0.7s)
       const preview = previewRef.current;
@@ -83,12 +84,13 @@ const OtherProjects = () => {
       </div>
 
       <div className="mx-auto max-w-site">
-        <div data-fade="" className="mb-6 flex justify-between gap-4 text-sm text-pb-apoio">
-          <h2 id="others-title" className="m-0 font-sans text-sm font-bold uppercase tracking-[0.14em] text-pb-apoio">
+        <Cabeca numero="05">
+          <h2 id="others-title" className="m-0 inline font-sans text-[14px] font-medium text-pb-apoio">
             {OTHERS_COPY.titulo}
           </h2>
-          <span>{OTHERS_COPY.legenda}</span>
-        </div>
+          <span className="hidden sm:inline"> · {OTHERS_COPY.legenda}</span>
+        </Cabeca>
+        <div className="mt-8" />
         <div className="border-b border-pb-linha" onMouseMove={follow}>
           {OTHERS.map((project) => (
             <a
@@ -96,7 +98,7 @@ const OtherProjects = () => {
               href={project.href}
               target="_blank"
               rel="noreferrer"
-              data-fade=""
+              data-sobe=""
               onMouseEnter={(e) => enter(e, project.img)}
               onMouseLeave={leave}
               className="relative grid grid-cols-[32px_minmax(0,1fr)_48px] items-center gap-6 overflow-hidden border-t border-pb-linha py-[clamp(18px,2vw,26px)] pr-3 text-pb-texto wide:pr-4 wide:grid-cols-[56px_minmax(0,1fr)_320px_48px]"

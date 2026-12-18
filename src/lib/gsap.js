@@ -1,8 +1,9 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 // Breakpoints e preferências usados com gsap.matchMedia()
 export const WIDE = '(min-width: 861px) and (min-height: 720px)';
@@ -13,15 +14,49 @@ export const FINE = '(pointer: fine)';
 
 export const matches = (query) => typeof window !== 'undefined' && window.matchMedia(query).matches;
 
-// Reveal dos [data-fade] de um escopo: y 40→0 em lote, com stagger
-export function batchFade(scope) {
-  const items = gsap.utils.toArray('[data-fade]', scope);
-  if (!items.length) return;
-  gsap.set(items, { y: 40, opacity: 0 });
-  ScrollTrigger.batch(items, {
-    start: 'top 92%',
-    onEnter: (batch) => gsap.to(batch, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.08, overwrite: true }),
+// Entradas da página, por tipo de elemento (nada de "tudo aparecendo igual"):
+// - [data-split]: título ou parágrafo dividido em linhas, cada linha sobe de dentro da sua máscara;
+// - [data-traco]: linha fina que se desenha da esquerda para a direita;
+// - [data-cortina]: imagem revelada por uma cortina de baixo para cima, com a foto assentando (scale 1.25→1);
+// - [data-sobe]: peças pequenas (botões, listas curtas) que sobem um pouco.
+export function revelar(scope) {
+  gsap.utils.toArray('[data-split]', scope).forEach((el) => {
+    SplitText.create(el, {
+      type: 'lines',
+      mask: 'lines',
+      autoSplit: true,
+      onSplit: (self) =>
+        gsap.from(self.lines, {
+          yPercent: 110,
+          duration: el.dataset.split === 'texto' ? 1 : 1.2,
+          ease: 'expo.out',
+          stagger: el.dataset.split === 'texto' ? 0.05 : 0.09,
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        }),
+    });
   });
+  gsap.utils.toArray('[data-traco]', scope).forEach((el) => {
+    gsap.fromTo(
+      el,
+      { scaleX: 0 },
+      { scaleX: 1, transformOrigin: 'left center', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 94%', once: true } },
+    );
+  });
+  gsap.utils.toArray('[data-cortina]', scope).forEach((el) => {
+    const img = el.querySelector('img');
+    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    tl.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.inOut' });
+    if (img) tl.fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, 0.15);
+  });
+  const sobe = gsap.utils.toArray('[data-sobe]', scope);
+  if (sobe.length) {
+    gsap.set(sobe, { y: 28, opacity: 0 });
+    ScrollTrigger.batch(sobe, {
+      start: 'top 94%',
+      once: true,
+      onEnter: (lote) => gsap.to(lote, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.07, overwrite: true }),
+    });
+  }
 }
 
 // Pulo elástico das letras (hero e footer)
@@ -40,4 +75,4 @@ export function queueRefresh(delay = 200) {
   refreshTimer = setTimeout(() => ScrollTrigger.refresh(), delay);
 }
 
-export { gsap, ScrollTrigger, useGSAP };
+export { gsap, ScrollTrigger, SplitText, useGSAP };

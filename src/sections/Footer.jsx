@@ -20,13 +20,17 @@ const Footer = () => {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION, () => {
-        gsap.from(gsap.utils.toArray('[data-foot-letter]', nameRef.current), {
-          yPercent: 100,
-          duration: 1.2,
-          ease: 'expo.out',
-          stagger: 0.04,
-          scrollTrigger: { trigger: nameRef.current, start: 'top 98%' },
-        });
+        // O nome sobe de baixo, letra por letra, junto com a rolagem até o fim da página
+        gsap.fromTo(
+          gsap.utils.toArray('[data-foot-letter]', nameRef.current),
+          { yPercent: 105 },
+          {
+            yPercent: 0,
+            ease: 'power2.out',
+            stagger: 0.03,
+            scrollTrigger: { trigger: rootRef.current, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 },
+          },
+        );
       });
       return () => mm.revert();
     },
@@ -72,7 +76,7 @@ const Footer = () => {
         <div
           ref={nameRef}
           aria-hidden="true"
-          className="mb-5 mt-[clamp(40px,6vw,72px)] flex select-none items-end justify-between overflow-hidden pb-[0.04em] font-display text-[clamp(30px,9.4vw,148px)] font-extrabold leading-[0.95] tracking-[-0.04em]"
+          className="mb-5 mt-[clamp(40px,6vw,72px)] flex select-none items-end justify-between overflow-hidden pb-[0.04em] font-display text-[clamp(34px,10.4vw,176px)] font-extrabold leading-[0.95] tracking-[-0.05em]"
         >
           {WORDS.map((word) => (
             <span key={word.t} className="contents">

@@ -139,9 +139,9 @@ const App = () => {
               <Oferta />
               <Projects />
               <OtherProjects />
-              <Processo />
+              <Processo numero="06" />
               <About />
-              <Contact />
+              <Contact numero="08" />
             </>
           )}
           <Footer />

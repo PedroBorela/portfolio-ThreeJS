@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { SERVICE_OPTIONS, EMAIL, INSTAGRAM, LINKEDIN, CONTATO, MARCA } from '../constants/portfolio';
-import { gsap, useGSAP, batchFade, MOTION } from '../lib/gsap';
+import { gsap, useGSAP, revelar, MOTION } from '../lib/gsap';
+import Cabeca from '../components/ui/Cabeca';
 import MagneticButton from '../components/ui/MagneticButton';
 import SectionTitle from '../components/ui/SectionTitle';
 import { Bordao } from '../components/brand/Logo';
@@ -17,27 +18,38 @@ const SOCIALS = [
 ];
 
 const FIELD_CLASS =
-  'min-h-14 w-full resize-none rounded-lg border border-pb-linha bg-pb-superficie px-5 py-3.5 text-lg text-pb-texto outline-none transition-colors placeholder:text-pb-apoio/60 focus:border-pb-azul';
+  'min-h-12 w-full resize-none border-0 border-b border-pb-linha bg-transparent px-0 pb-3 pt-2 text-[clamp(18px,1.6vw,22px)] text-pb-texto outline-none placeholder:text-pb-apoio/50';
 
-// Campo do formulário: label acima, input branco com borda; o foco fica azul (cor de contato)
+// Linha azul que se desenha embaixo do campo com foco (cor de contato)
+const LinhaFoco = () => (
+  <span
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-pb-azul transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-focus-within:scale-x-100"
+  />
+);
+
+// Campo do formulário sem caixa: rótulo pequeno em cima, só a linha de baixo
 const Field = ({ label, name, multiline = false, optional = false, ...props }) => {
   const Tag = multiline ? 'textarea' : 'input';
   return (
-    <label className="flex min-w-0 flex-col gap-3">
-      <span className="text-base font-bold text-pb-texto">
+    <label className="group flex min-w-0 flex-col gap-1">
+      <span className="text-[14px] font-bold text-pb-texto">
         {label}
         {optional && <span className="font-normal text-pb-apoio"> (opcional)</span>}
       </span>
-      <Tag name={name} className={FIELD_CLASS} {...props} />
+      <span className="relative block">
+        <Tag name={name} className={FIELD_CLASS} {...props} />
+        <LinhaFoco />
+      </span>
     </label>
   );
 };
 
 const SelectField = ({ label, name, options, ...props }) => (
-  <label className="flex min-w-0 flex-col gap-3">
-    <span className="text-base font-bold text-pb-texto">{label}</span>
+  <label className="group flex min-w-0 flex-col gap-1">
+    <span className="text-[14px] font-bold text-pb-texto">{label}</span>
     <span className="relative block">
-      <select name={name} className={`${FIELD_CLASS} cursor-pointer appearance-none pr-12 invalid:text-pb-apoio/60`} {...props}>
+      <select name={name} className={`${FIELD_CLASS} cursor-pointer appearance-none pr-10 invalid:text-pb-apoio/50 [&>option]:bg-pb-fundo [&>option]:text-pb-texto`} {...props}>
         <option value="" disabled>
           Selecione uma opção
         </option>
@@ -51,8 +63,9 @@ const SelectField = ({ label, name, options, ...props }) => (
         src="/assets/arrow-up.png"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute right-5 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-[135deg] opacity-60 icone"
+        className="pointer-events-none absolute right-1 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-[135deg] opacity-60 icone"
       />
+      <LinhaFoco />
     </span>
   </label>
 );
@@ -69,6 +82,7 @@ const Contact = ({
   service: controlledService,
   onServiceChange,
   servicesLink = true,
+  numero,
 }) => {
   const rootRef = useRef(null);
   const formRef = useRef(null);
@@ -81,7 +95,7 @@ const Contact = ({
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(MOTION, () => batchFade(rootRef.current));
+      mm.add(MOTION, () => revelar(rootRef.current));
       return () => mm.revert();
     },
     { scope: rootRef },
@@ -156,24 +170,22 @@ const Contact = ({
     <section ref={rootRef} id="contact" className="relative overflow-hidden px-gutter pb-section-end pt-section">
       <div className="relative mx-auto grid max-w-site grid-cols-1 items-start gap-[clamp(48px,6vw,96px)] wide:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div>
-          <span data-fade="" className="mb-5 block text-sm font-bold uppercase tracking-[0.14em] text-pb-azul">
-            {label}
-          </span>
-          <SectionTitle lines={titleLines} className="text-[clamp(40px,5.6vw,84px)] leading-[1] tracking-[-0.045em]" />
-          <p data-fade="" className="mb-0 mt-8 max-w-[460px] text-lg leading-[1.6] text-pb-apoio">
+          <Cabeca numero={numero}>{label}</Cabeca>
+          <SectionTitle lines={titleLines} className="mt-[clamp(24px,3vw,40px)] text-[clamp(48px,7vw,116px)] leading-[0.95] tracking-[-0.05em]" />
+          <p data-split="texto" className="mb-0 mt-8 max-w-[460px] text-lg leading-[1.6] text-pb-apoio">
             {intro}
           </p>
           {servicesLink && (
             <a
               href="/servicos"
-              data-fade=""
+              data-sobe=""
               className="mt-6 flex w-fit items-center gap-2.5 border-b border-pb-texto pb-1 text-base font-bold text-pb-texto transition-colors hover:border-pb-verde hover:text-pb-verde"
             >
               {CONTATO.linkServicos}
               <img src="/assets/arrow-up.png" alt="" className="icone h-2.5 w-2.5" />
             </a>
           )}
-          <div data-fade="" className="mt-10 flex flex-col gap-6">
+          <div data-sobe="" className="mt-10 flex flex-col gap-6">
             <a
               href={`mailto:${EMAIL}`}
               className="flex w-fit items-center gap-2.5 text-xl font-bold text-pb-azul transition-colors hover:text-pb-texto"
@@ -204,11 +216,11 @@ const Contact = ({
         <form
           ref={formRef}
           onSubmit={onSubmit}
-          data-fade=""
-          className="card relative flex flex-col gap-6 p-[clamp(24px,3vw,40px)]"
+          data-sobe=""
+          className="relative flex flex-col gap-9 wide:pt-[clamp(80px,9vw,140px)]"
         >
           <Field label="Nome" name="name" type="text" placeholder="Ex.: Maria Silva" autoComplete="name" required />
-          <div className="grid grid-cols-1 gap-7 wide:grid-cols-2">
+          <div className="grid grid-cols-1 gap-9 wide:grid-cols-2 wide:gap-7">
             <Field label="E-mail" name="email" type="email" placeholder="maria@empresa.com" autoComplete="email" required />
             <Field label="WhatsApp" optional name="phone" type="tel" inputMode="tel" placeholder="(33) 99999-9999" autoComplete="tel" />
           </div>
@@ -237,9 +249,9 @@ const Contact = ({
           <MagneticButton
             as="button"
             type="submit"
-            strength={0.15}
+            strength={0.3}
             disabled={status === 'sending'}
-            className="btn btn-slime text-lg disabled:cursor-wait"
+            className="btn btn-slime mt-2 self-start px-8 text-lg disabled:cursor-wait"
           >
             {SUBMIT_LABEL[status]}
             <span className="relative h-3 w-3" aria-hidden="true">
@@ -252,9 +264,9 @@ const Contact = ({
             </span>
           </MagneticButton>
           <div aria-live="polite" className="empty:hidden">
-            {sent && <p className="m-0 text-center text-[15px] font-bold text-pb-verde">{CONTATO.enviado}</p>}
+            {sent && <p className="m-0 text-[15px] font-bold text-pb-verde">{CONTATO.enviado}</p>}
             {status === 'error' && (
-              <p className="m-0 text-center text-[15px] font-bold text-[#B42318]">{CONTATO.erro}</p>
+              <p className="m-0 text-[15px] font-bold text-[#B42318]">{CONTATO.erro}</p>
             )}
           </div>
         </form>

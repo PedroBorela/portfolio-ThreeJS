@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { FEATURED, SERVICES, SERVICOS_PAGINA, OFERTA } from '../constants/portfolio';
-import { gsap, useGSAP, batchFade, MOTION } from '../lib/gsap';
+import { gsap, useGSAP, revelar, MOTION } from '../lib/gsap';
 import MagneticButton from '../components/ui/MagneticButton';
 import Contact from '../sections/Contact';
 import Processo from '../sections/Processo';
@@ -11,7 +11,7 @@ const CASES = [...new Set(SERVICES.flatMap((service) => service.cases))].map(byT
 
 const ServiceCard = ({ service, onChoose }) => (
   <article
-    data-fade=""
+    data-sobe=""
     className={`relative flex flex-col overflow-hidden p-card ${
       service.featured ? 'card wide:col-span-3 wide:grid wide:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] wide:gap-x-12' : 'rounded-[12px] border border-pb-linha'
     }`}
@@ -85,7 +85,7 @@ const Services = ({ revealed }) => {
       const root = rootRef.current;
       const mm = gsap.matchMedia();
       mm.add(MOTION, () => {
-        batchFade(root);
+        revelar(root);
         introRef.current = gsap
           .timeline({ paused: true })
           .fromTo('[data-svc-line]', { yPercent: 115 }, { yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: 0.07 })
@@ -137,7 +137,7 @@ const Services = ({ revealed }) => {
 
       <section id="planos" aria-labelledby="planos-title" className="px-gutter">
         <div className="mx-auto max-w-site">
-          <div data-fade="" className="mb-6 flex justify-between gap-4 text-sm text-pb-apoio">
+          <div data-sobe="" className="mb-6 flex justify-between gap-4 text-sm text-pb-apoio">
             <h2 id="planos-title" className="m-0 font-sans text-sm font-bold uppercase tracking-[0.14em] text-pb-apoio">
               {SERVICOS_PAGINA.labelPlanos}
             </h2>
@@ -156,7 +156,7 @@ const Services = ({ revealed }) => {
       {CASES.length > 0 && (
         <section aria-labelledby="casos-title" className="px-gutter">
           <div className="mx-auto max-w-site">
-            <div data-fade="" className="mb-6 flex justify-between gap-4 text-sm text-pb-apoio">
+            <div data-sobe="" className="mb-6 flex justify-between gap-4 text-sm text-pb-apoio">
               <h2 id="casos-title" className="m-0 font-sans text-sm font-bold uppercase tracking-[0.14em] text-pb-apoio">
                 {SERVICOS_PAGINA.labelCases}
               </h2>
@@ -171,7 +171,7 @@ const Services = ({ revealed }) => {
                   href={project.href}
                   target="_blank"
                   rel="noreferrer"
-                  data-fade=""
+                  data-sobe=""
                   data-cursor="Visitar"
                   className="card group block p-2.5"
                 >

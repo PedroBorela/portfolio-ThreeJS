@@ -28,7 +28,20 @@ const Hero = ({ revealed, logoPronta = false, logoEscondida = false }) => {
           .timeline({ paused: true, delay: 0.15 })
           .fromTo(linhas, { yPercent: 110 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.09 })
           .to(marca, { scaleX: 1, duration: 0.7, ease: 'power3.inOut' }, '-=0.45')
-          .fromTo(fades, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.08 }, '-=0.6');
+          .fromTo(fades, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.08 }, '-=0.6')
+          .fromTo(root.querySelector('[data-hero-regua]'), { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: 'expo.inOut' }, 0.3);
+
+        // Ao rolar, o título sobe mais rápido que o resto e o texto de apoio fica um pouco para trás
+        const saida = { trigger: root, start: 'top top', end: 'bottom top', scrub: true };
+        gsap.to(root.querySelector('h1'), { yPercent: -18, ease: 'none', scrollTrigger: saida });
+        gsap.to(root.querySelector('[data-hero-apoio]'), { yPercent: -30, ease: 'none', scrollTrigger: saida });
+
+        // Indicador de rolagem: um traço que desce e some, em loop
+        gsap.fromTo(
+          root.querySelector('[data-hero-desce]'),
+          { scaleY: 0, transformOrigin: '50% 0%' },
+          { keyframes: [{ scaleY: 1, transformOrigin: '50% 0%', duration: 0.7, ease: 'power2.inOut' }, { scaleY: 0, transformOrigin: '50% 100%', duration: 0.7, ease: 'power2.inOut' }], repeat: -1, repeatDelay: 0.4 },
+        );
 
         return () => {
           introRef.current = null;
@@ -53,14 +66,8 @@ const Hero = ({ revealed, logoPronta = false, logoEscondida = false }) => {
         className="pointer-events-none absolute right-[-22vw] top-[64px] h-[78vw] w-[78vw] wide:right-[-12vw] wide:top-1/2 wide:h-[min(90vh,56vw)] wide:w-[min(90vh,56vw)] wide:-translate-y-[46%]"
       />
 
-      <div className="relative mx-auto flex min-h-[calc(100svh-200px)] w-full max-w-site flex-col justify-end gap-10 pt-[46vw] wide:justify-center wide:pt-0">
-        <div data-hero-fade="" className="relative flex flex-col gap-1 text-[15px] text-pb-apoio sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
-          <span className="font-bold text-pb-texto">{HERO.kicker}</span>
-          <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-pb-apoio sm:block" />
-          <span>{HERO.lugar}</span>
-        </div>
-
-        <h1 className="m-0 max-w-[11ch] text-[clamp(52px,12vw,96px)] wide:text-[clamp(72px,7.6vw,124px)] font-extrabold leading-[0.95] tracking-[-0.045em]">
+      <div className="relative mx-auto flex min-h-[calc(100svh-150px)] w-full max-w-site flex-col justify-end gap-10 pt-[46vw] wide:justify-center wide:pt-0">
+        <h1 className="m-0 max-w-[11ch] text-[clamp(52px,13vw,104px)] wide:text-[clamp(80px,8.6vw,150px)] font-extrabold leading-[0.92] tracking-[-0.05em]">
           <span className="sr-only">{MARCA.bandeira}</span>
           {HERO.titulo.map((linha) => {
             const { texto, marca } = parseLinha(linha);
@@ -81,7 +88,7 @@ const Hero = ({ revealed, logoPronta = false, logoEscondida = false }) => {
           })}
         </h1>
 
-        <div className="relative flex max-w-[600px] flex-col items-start gap-7">
+        <div data-hero-apoio="" className="relative flex max-w-[600px] flex-col items-start gap-7">
           <p data-hero-fade="" className="m-0 text-[clamp(18px,1.6vw,22px)] leading-[1.55] text-pb-apoio [text-wrap:pretty]">
             {MARCA.apoio}
           </p>
@@ -94,6 +101,21 @@ const Hero = ({ revealed, logoPronta = false, logoEscondida = false }) => {
               {HERO.ctaSecundario}
             </MagneticButton>
           </div>
+        </div>
+      </div>
+
+      {/* Régua de baixo: o que é e onde, à esquerda; indicador de rolagem à direita */}
+      <div className="relative mx-auto mt-[clamp(40px,6vw,72px)] w-full max-w-site">
+        <span data-hero-regua="" aria-hidden="true" className="block h-px origin-left bg-pb-linha" />
+        <div data-hero-fade="" className="flex items-start justify-between gap-6 pt-4 text-[14px] text-pb-apoio">
+          <p className="m-0 flex flex-col gap-0.5 sm:flex-row sm:gap-x-3">
+            <span className="font-bold text-pb-texto">{HERO.kicker}</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <span>{HERO.lugar}</span>
+          </p>
+          <span aria-hidden="true" className="relative mr-2 mt-0.5 block h-10 w-px overflow-hidden bg-pb-linha">
+            <span data-hero-desce="" className="absolute inset-0 bg-pb-texto" />
+          </span>
         </div>
       </div>
     </section>
