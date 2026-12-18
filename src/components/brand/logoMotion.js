@@ -112,13 +112,10 @@ export function logoPronta(gsap, svg) {
   gsap.set([...r.lines, ...r.pens, ...r.luzes], { opacity: 0 });
 }
 
-// Luz contínua no contorno depois do desenho (hero). Devolve a timeline e onde está a cabeça de cada luz,
-// em coordenadas do SVG, para as faíscas saírem dali.
+// Luz contínua no contorno depois do desenho (hero).
 export function luzContinua(gsap, svg, volta = 6) {
   const r = partes(svg);
-  const SEG = 0.07;
   const u = { v: 0 };
-  const L = r.luzes.map((l) => l.getTotalLength());
   const pos = (i) => (i === 0 ? u.v : (1.5 - u.v) % 1);
   const mover = () => r.luzes.forEach((l, i) => l.setAttribute('stroke-dashoffset', String(-pos(i))));
   const tl = gsap.timeline({ paused: true });
@@ -127,11 +124,5 @@ export function luzContinua(gsap, svg, volta = 6) {
     { v: 1, duration: volta, ease: 'none', repeat: -1, onUpdate: mover },
     0,
   );
-  const cabecas = () =>
-    r.luzes.map((l, i) => {
-      // luz 0 anda para frente (cabeça na ponta do trecho); luz 1 anda para trás (cabeça no começo)
-      const t = i === 0 ? (pos(0) + SEG) % 1 : pos(1);
-      return l.getPointAtLength(L[i] * t);
-    });
-  return { tl, cabecas };
+  return { tl };
 }
