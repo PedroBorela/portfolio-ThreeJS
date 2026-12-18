@@ -4,7 +4,7 @@ import LogoDesenho from './LogoDesenho';
 import { tracarLogo, logoPronta, logoVazia, luzContinua } from './logoMotion';
 
 // Estrela grande do topo: a "Órbita com traço" aprovada (porte do artifact), depois uma luz verde
-// percorrendo o contorno e um brilho que respira em volta.
+// percorrendo o contorno.
 // `pronta`: a tela de carregamento já desenhou a logo, então aqui ela já entra desenhada.
 const LogoAnimada = ({ play, pronta = false, className = '' }) => {
   const rootRef = useRef(null);
@@ -31,11 +31,7 @@ const LogoAnimada = ({ play, pronta = false, className = '' }) => {
             const fim = tracarLogo(gsap, tl, svg, 0.1);
             tl.add(() => luz.tl.play(), fim + 1.3);
           }
-          gsap.fromTo('[data-brilho]', { opacity: 0 }, { opacity: 1, duration: 1.4, ease: 'power2.out', delay: pronta ? 0 : 1.6 });
         };
-
-        // Brilho que respira
-        gsap.to('[data-brilho]', { scale: 1.08, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
         // Leve paralaxe ao rolar
         gsap.to(svg, {
@@ -54,7 +50,6 @@ const LogoAnimada = ({ play, pronta = false, className = '' }) => {
 
       mm.add(REDUCE, () => {
         logoPronta(gsap, svg);
-        gsap.set('[data-brilho]', { opacity: 1 });
       });
       return () => mm.revert();
     },
@@ -67,14 +62,6 @@ const LogoAnimada = ({ play, pronta = false, className = '' }) => {
 
   return (
     <div ref={rootRef} className={className} aria-hidden="true">
-      <div
-        data-brilho=""
-        className="absolute inset-[-6%] rounded-full opacity-0"
-        style={{
-          background:
-            'radial-gradient(closest-side, rgba(255,240,190,0.30), rgba(255,200,110,0.14) 30%, rgba(140,230,60,0.16) 52%, rgba(140,230,60,0) 74%)',
-        }}
-      />
       <LogoDesenho ref={svgRef} luz className="relative h-full w-full text-pb-texto" />
     </div>
   );
