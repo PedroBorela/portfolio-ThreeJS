@@ -199,7 +199,7 @@ const Navbar = ({ path }) => {
         ref={menuRef}
         id="mobile-menu"
         inert={!open}
-        className="invisible fixed inset-0 z-[49] overflow-y-auto bg-pb-fundo px-gutter pb-8 pt-28 [clip-path:inset(0%_0%_100%_0%)] nav:hidden"
+        className="invisible fixed inset-x-0 top-0 z-[49] h-[100dvh] overflow-y-auto bg-pb-fundo px-gutter pb-[max(24px,env(safe-area-inset-bottom))] pt-24 [clip-path:inset(0%_0%_100%_0%)] nav:hidden"
       >
         <div className="mx-auto flex min-h-full w-full max-w-site flex-col justify-between gap-10 wide:grid wide:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] wide:items-end wide:gap-16">
         <nav aria-label="Menu">
@@ -216,7 +216,7 @@ const Navbar = ({ path }) => {
                 >
                   <span data-menu-line="" className="flex items-baseline gap-4">
                     <span className="w-6 shrink-0 text-sm text-pb-apoio tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                    <span data-menu-nome="" className="font-display text-[clamp(40px,11vw,64px)] font-extrabold leading-[1.05] tracking-[-0.04em] text-pb-texto wide:text-[clamp(56px,6vw,96px)]">
+                    <span data-menu-nome="" className="font-display text-[clamp(34px,min(11vw,6.2dvh),64px)] font-extrabold leading-[1.05] tracking-[-0.04em] text-pb-texto wide:text-[clamp(56px,6vw,96px)]">
                       {link.name}
                     </span>
                   </span>
@@ -227,17 +227,19 @@ const Navbar = ({ path }) => {
         </nav>
 
         <div className="flex flex-col gap-6 wide:pb-3">
-          <div data-menu-foot="" className="flex flex-wrap justify-between gap-3 text-[15px] text-pb-apoio wide:flex-col wide:gap-1">
+          {/* O botão de som fica na primeira linha do rodapé do menu: mais embaixo a barra do
+              navegador no celular cobria e não dava para desligar */}
+          <div data-menu-foot="" className="flex items-center justify-between gap-3 text-[15px] text-pb-apoio">
             <span>
               Manhuaçu, MG · <span className="text-pb-texto tabular-nums">{time}</span>
             </span>
-            <a href={`mailto:${EMAIL}`} className="text-pb-azul transition-colors hover:text-pb-texto">
-              {EMAIL}
-            </a>
+            <span className="flex items-center gap-3 sm:hidden">
+              Sons <BotaoSom />
+            </span>
           </div>
-          <div data-menu-foot="" className="flex items-center gap-3 text-[15px] text-pb-apoio sm:hidden">
-            <BotaoSom /> Sons do site
-          </div>
+          <a data-menu-foot="" href={`mailto:${EMAIL}`} className="-mt-3 text-[15px] text-pb-azul transition-colors hover:text-pb-texto">
+            {EMAIL}
+          </a>
           <a data-menu-foot="" href="#contact" onClick={closeMenu} className="btn btn-slime w-full">
             {NAV_CTA}
           </a>
