@@ -67,7 +67,7 @@ const Hero = ({ revealed, logoPronta = false, logoEscondida = false }) => {
         className="pointer-events-none absolute right-[-22vw] top-[64px] h-[78vw] w-[78vw] sm:right-[-8vw] sm:h-[56vw] sm:w-[56vw] wide:right-[-12vw] wide:top-1/2 wide:h-[min(90vh,56vw)] wide:w-[min(90vh,56vw)] wide:-translate-y-[46%]"
       />
 
-      <div className="relative mx-auto flex min-h-[calc(100svh-150px)] w-full max-w-site flex-col justify-end gap-10 pt-[46vw] wide:justify-center wide:pt-0">
+      <div className="relative mx-auto flex min-h-[calc(var(--altura-tela,100svh)-150px)] w-full max-w-site flex-col justify-end gap-10 pt-[46vw] wide:justify-center wide:pt-0">
         <h1 className="m-0 max-w-[11ch] text-[clamp(52px,13vw,104px)] wide:text-[clamp(80px,8.6vw,150px)] font-extrabold leading-[0.92] tracking-[-0.05em]">
           <span className="sr-only">{MARCA.bandeira}</span>
           {HERO.titulo.map((linha) => {
