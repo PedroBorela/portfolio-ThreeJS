@@ -213,7 +213,7 @@ export const CONTATO = {
     fechar: 'Fechar',
     enviadoTitulo: 'Mensagem enviada',
     enviadoTexto: 'Respondo no e-mail que você deixou, com os próximos passos.',
-    instagram: 'Seguir no Instagram',
+    verCases: 'Ver os cases',
   },
 };
 

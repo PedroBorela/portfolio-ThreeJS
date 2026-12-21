@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { SERVICE_OPTIONS, EMAIL, INSTAGRAM, CONTATO } from '../../constants/portfolio';
 import { gsap, matches, FINE, REDUCE } from '../../lib/gsap';
-import { useLenisInstance } from '../../hooks/useLenis';
+import { useLenisInstance, scrollToTarget } from '../../hooks/useLenis';
 import { tocar } from '../../lib/som';
 import Gaveta from '../ui/Gaveta';
 import MagneticButton from '../ui/MagneticButton';
@@ -72,9 +72,12 @@ const ContatoModal = ({ aberto, servico, onServico, quemAbriu, onFechado }) => {
   const lenisRef = useRef(lenis);
   lenisRef.current = lenis;
 
-  const fechar = () => {
+  // `depois`: o que fazer quando a janela terminar de fechar e a página voltar a rolar
+  const depoisRef = useRef(null);
+  const fechar = (depois) => {
     if (!aberto || fechando.current) return;
     fechando.current = true;
+    depoisRef.current = typeof depois === 'function' ? depois : null;
     tocar('fechar');
     const fim = () => {
       gsap.set(rootRef.current, { visibility: 'hidden' });
@@ -159,6 +162,12 @@ const ContatoModal = ({ aberto, servico, onServico, quemAbriu, onFechado }) => {
   // estava no menu do celular, que já fechou, volta para o botão do menu.
   useEffect(() => {
     if (aberto || !abriu.current) return;
+    if (depoisRef.current) {
+      const depois = depoisRef.current;
+      depoisRef.current = null;
+      depois();
+      return;
+    }
     const visivel = (el) => el && el.isConnected && el.getClientRects().length > 0;
     const volta =
       quemAbriu && !quemAbriu.closest('#mobile-menu') && visivel(quemAbriu)
@@ -212,6 +221,22 @@ const ContatoModal = ({ aberto, servico, onServico, quemAbriu, onFechado }) => {
       erroRef.current?.focus({ preventScroll: false });
     }
   }, [status]);
+
+  // "Ver os cases" da confirmação: na home rola até os cases; em /servicos usa o link da própria
+  // página para /#cases, que troca de página com a cortina
+  const verCases = (e) => {
+    e.preventDefault();
+    fechar(() => {
+      const alvo = window.location.pathname === '/' ? document.getElementById('cases') : null;
+      if (alvo) {
+        scrollToTarget(lenisRef.current, alvo, 1.4);
+        return;
+      }
+      const link = document.querySelector('main a[href="/#cases"]');
+      if (link) link.click();
+      else window.location.assign('/#cases');
+    });
+  };
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -340,7 +365,7 @@ const ContatoModal = ({ aberto, servico, onServico, quemAbriu, onFechado }) => {
                 <h3 className="m-0 font-sans text-[12px] font-bold uppercase tracking-[0.14em] text-pb-apoio lg:text-pb-sobre/60">
                   {J.passosTitulo}
                 </h3>
-                <ol className="m-0 mt-3 flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0 lg:mt-4 lg:block">
+                <ol className="m-0 mt-3 flex list-none flex-col gap-1.5 p-0 lg:mt-4 lg:block">
                   {J.passos.map((passo, i) => (
                     <li
                       key={passo.titulo}
@@ -423,12 +448,24 @@ const ContatoModal = ({ aberto, servico, onServico, quemAbriu, onFechado }) => {
                   <p data-sucesso-item="" className="m-0 max-w-[440px] text-lg leading-[1.55] text-pb-apoio">
                     {J.enviadoTexto}
                   </p>
+                  {/* No desktop os passos seguem na coluna escura; no celular eles vêm aqui */}
+                  <div data-sucesso-item="" className="w-full lg:hidden">
+                    <h4 className="m-0 font-sans text-[12px] font-bold uppercase tracking-[0.14em] text-pb-apoio">{J.passosTitulo}</h4>
+                    <ol className="m-0 mt-3 flex list-none flex-col gap-1.5 p-0">
+                      {J.passos.map((passo, i) => (
+                        <li key={passo.titulo} className="flex items-baseline gap-2 text-[15px] font-bold text-pb-texto">
+                          <span className="font-display text-[13px] font-semibold tabular-nums text-pb-verde">{String(i + 1).padStart(2, '0')}</span>
+                          {passo.titulo}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
                   <div data-sucesso-item="" className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                     <button type="button" onClick={fechar} data-som="nenhum" className="btn btn-slime px-8">
                       {J.fechar}
                     </button>
-                    <a href={INSTAGRAM.href} target="_blank" rel="noreferrer" className="btn btn-linha px-8">
-                      {J.instagram}
+                    <a href="/#cases" onClick={verCases} data-som="nenhum" className="btn btn-linha px-8">
+                      {J.verCases}
                     </a>
                   </div>
                 </div>
