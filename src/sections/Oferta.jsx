@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { OFERTA } from '../constants/portfolio';
 import { gsap, useGSAP, revelar, MOTION } from '../lib/gsap';
-import MagneticButton from '../components/ui/MagneticButton';
+import BotaoContato from '../components/contato/BotaoContato';
 import SectionTitle from '../components/ui/SectionTitle';
 import Cabeca from '../components/ui/Cabeca';
 
@@ -52,10 +52,10 @@ const Oferta = () => {
               {OFERTA.resumo}
             </p>
             <div data-sobe="" className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <MagneticButton href="#contact" strength={0.25} className="btn btn-slime">
+              <BotaoContato servico={OFERTA.servicoId} strength={0.25} className="btn btn-slime">
                 {OFERTA.cta}
                 <img src="/assets/arrow-up.png" alt="" className="h-3 w-3 brightness-0" />
-              </MagneticButton>
+              </BotaoContato>
               <span className="text-sm text-pb-apoio">{OFERTA.nota}</span>
             </div>
           </div>

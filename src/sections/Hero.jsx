@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { HERO, MARCA } from '../constants/portfolio';
 import { gsap, useGSAP, MOTION } from '../lib/gsap';
 import MagneticButton from '../components/ui/MagneticButton';
+import BotaoContato from '../components/contato/BotaoContato';
 import LogoAnimada from '../components/brand/LogoAnimada';
 
 // "[achado.]" → { texto: 'achado.', marca: true }
@@ -93,10 +94,10 @@ const Hero = ({ revealed, logoPronta = false, logoEscondida = false }) => {
             {MARCA.apoio}
           </p>
           <div data-hero-fade="" className="flex flex-wrap items-center gap-3">
-            <MagneticButton href="#contact" strength={0.3} className="btn btn-slime">
+            <BotaoContato strength={0.3} className="btn btn-slime">
               {HERO.ctaPrincipal}
               <img src="/assets/arrow-up.png" alt="" className="h-3 w-3 brightness-0" />
-            </MagneticButton>
+            </BotaoContato>
             <MagneticButton href="#cases" strength={0.3} className="btn btn-linha">
               {HERO.ctaSecundario}
             </MagneticButton>

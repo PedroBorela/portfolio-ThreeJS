@@ -9,6 +9,8 @@ import { Assinatura } from '../components/brand/Logo';
 import BotaoTema from '../components/ui/BotaoTema';
 import BotaoSom from '../components/ui/BotaoSom';
 import { tocar } from '../lib/som';
+import BotaoContato from '../components/contato/BotaoContato';
+import { useContato } from '../components/contato/contexto';
 
 const Navbar = ({ path }) => {
   const rootRef = useRef(null);
@@ -21,6 +23,7 @@ const Navbar = ({ path }) => {
   const time = useBrasiliaClock('hm');
   const lenis = useLenisInstance();
   const wide = useMediaQuery('(min-width: 1100px)');
+  const contato = useContato();
 
   const { contextSafe } = useGSAP(
     () => {
@@ -105,6 +108,13 @@ const Navbar = ({ path }) => {
     setOpen(false);
   };
 
+  // Contato pelo menu do celular: o menu fecha e a janela sobe por cima dele. O foco volta
+  // para o botão do menu quando a janela fechar.
+  const abrirDoMenu = () => {
+    closeMenu();
+    contato.abrir(undefined, burgerRef.current);
+  };
+
   // Hover dos links: o texto rola para cima e revela a cópia branca
   const roll = contextSafe((e, yPercent) => {
     gsap.to(e.currentTarget.querySelectorAll('[data-roll]'), { yPercent, duration: 0.45, ease: 'power3.out' });
@@ -122,7 +132,7 @@ const Navbar = ({ path }) => {
   });
 
   return (
-    <div ref={rootRef}>
+    <div ref={rootRef} data-fora-da-janela="">
       <header ref={navRef} className="fixed inset-x-0 top-0 z-50 px-gutter py-4">
         <div
           ref={bgRef}
@@ -168,13 +178,12 @@ const Navbar = ({ path }) => {
           <div className="flex items-center gap-3 justify-self-end">
             <BotaoSom className="hidden sm:flex" />
             <BotaoTema />
-            <MagneticButton
-              href="#contact"
+            <BotaoContato
               strength={0.3}
               className="btn btn-slime hidden min-h-0 whitespace-nowrap px-4 py-2.5 text-[15px] wide:inline-flex"
             >
               {NAV_CTA}
-            </MagneticButton>
+            </BotaoContato>
             <button
               ref={burgerRef}
               type="button"
@@ -205,15 +214,19 @@ const Navbar = ({ path }) => {
         <div className="mx-auto flex min-h-full w-full max-w-site flex-col justify-between gap-8 wide:grid wide:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] wide:items-end wide:gap-16">
         <nav aria-label="Menu">
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
-            {[...NAV, { name: 'Contato', href: '#contact' }].map((link, i) => (
-              <li key={link.href} className="overflow-hidden border-b border-pb-linha">
-                <a
-                  href={link.href}
-                  onClick={closeMenu}
+            {[...NAV, { name: 'Contato', contato: true }].map((link, i) => {
+              // "Contato" abre a janela em vez de levar a uma âncora
+              const Tag = link.contato ? 'button' : 'a';
+              const props = link.contato
+                ? { type: 'button', 'aria-haspopup': 'dialog', 'data-som': 'nenhum', onClick: abrirDoMenu }
+                : { href: link.href, onClick: closeMenu, 'aria-current': link.href === path ? 'page' : undefined };
+              return (
+              <li key={link.name} className="overflow-hidden border-b border-pb-linha">
+                <Tag
+                  {...props}
                   onMouseEnter={(e) => deslizar(e, true)}
                   onMouseLeave={(e) => deslizar(e, false)}
-                  aria-current={link.href === path ? 'page' : undefined}
-                  className="group block py-2"
+                  className="group block w-full py-2 text-left"
                 >
                   <span data-menu-line="" className="flex items-baseline gap-4">
                     <span className="w-6 shrink-0 text-sm text-pb-apoio tabular-nums">{String(i + 1).padStart(2, '0')}</span>
@@ -221,9 +234,10 @@ const Navbar = ({ path }) => {
                       {link.name}
                     </span>
                   </span>
-                </a>
+                </Tag>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </nav>
 
@@ -241,9 +255,16 @@ const Navbar = ({ path }) => {
           <a data-menu-foot="" href={`mailto:${EMAIL}`} className="-mt-3 text-[15px] text-pb-azul transition-colors hover:text-pb-texto">
             {EMAIL}
           </a>
-          <a data-menu-foot="" href="#contact" onClick={closeMenu} className="btn btn-slime w-full">
+          <button
+            type="button"
+            data-menu-foot=""
+            data-som="nenhum"
+            aria-haspopup="dialog"
+            onClick={abrirDoMenu}
+            className="btn btn-slime w-full"
+          >
             {NAV_CTA}
-          </a>
+          </button>
         </div>
         </div>
       </div>

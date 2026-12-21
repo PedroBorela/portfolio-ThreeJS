@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { FEATURED, SERVICES, SERVICOS_PAGINA, OFERTA } from '../constants/portfolio';
 import { gsap, useGSAP, revelar, MOTION } from '../lib/gsap';
 import MagneticButton from '../components/ui/MagneticButton';
+import BotaoContato from '../components/contato/BotaoContato';
 import Contact from '../sections/Contact';
 import Processo from '../sections/Processo';
 import { LogoIcon } from '../components/brand/Logo';
@@ -43,16 +44,17 @@ const Inclui = ({ service, className = '' }) => (
   </ul>
 );
 
-const Escolher = ({ service, onChoose, destaque }) => (
-  <a href="#contact" onClick={() => onChoose(service.id)} className={`btn w-full ${destaque ? 'btn-slime' : 'btn-linha'}`}>
+// Abre a janela de contato com este serviço já marcado
+const Escolher = ({ service, destaque }) => (
+  <BotaoContato servico={service.id} magnetico={false} className={`btn w-full ${destaque ? 'btn-slime' : 'btn-linha'}`}>
     Quero este serviço<span className="sr-only">: {service.name}</span>
-  </a>
+  </BotaoContato>
 );
 
 // Hierarquia: a oferta de entrada é o card grande, de ponta a ponta, com fundo e botão verde.
 // Os outros três têm o mesmo tamanho e a mesma estrutura; no desktop as linhas (número,
 // título, frase, "ideal para", lista, botão) se alinham entre eles com subgrid.
-const ServiceCard = ({ service, onChoose }) => {
+const ServiceCard = ({ service }) => {
   const tiltRef = useTilt(service.featured ? 0 : 3);
   if (service.featured) {
     return (
@@ -77,7 +79,7 @@ const ServiceCard = ({ service, onChoose }) => {
         <div className="relative mt-8 flex flex-col wide:mt-0">
           <Inclui service={service} className="border-t border-pb-linha pt-6 wide:border-t-0 wide:pt-0" />
           <div className="mt-auto pt-8">
-            <Escolher service={service} onChoose={onChoose} destaque />
+            <Escolher service={service} destaque />
           </div>
         </div>
       </article>
@@ -103,7 +105,7 @@ const ServiceCard = ({ service, onChoose }) => {
       </div>
       <Inclui service={service} className="mt-6 border-t border-pb-linha pt-6" />
       <div className="mt-auto pt-8 wide:self-end">
-        <Escolher service={service} onChoose={onChoose} />
+        <Escolher service={service} />
       </div>
     </article>
   );
@@ -114,7 +116,6 @@ const Services = ({ revealed }) => {
   const rootRef = useRef(null);
   const introRef = useRef(null);
   useSomAoAparecer(rootRef);
-  const [service, setService] = useState('');
 
   useGSAP(
     () => {
@@ -160,9 +161,9 @@ const Services = ({ revealed }) => {
               {SERVICOS_PAGINA.intro}
             </p>
             <div data-svc-fade="" className="flex flex-wrap items-center gap-3">
-              <MagneticButton href="#contact" strength={0.3} className="btn btn-slime">
+              <BotaoContato strength={0.3} className="btn btn-slime">
                 Pedir orçamento
-              </MagneticButton>
+              </BotaoContato>
               <MagneticButton href="/#cases" strength={0.3} className="btn btn-linha">
                 Ver cases
               </MagneticButton>
@@ -181,7 +182,7 @@ const Services = ({ revealed }) => {
           </div>
           <div className="grid grid-cols-1 items-stretch gap-5 wide:grid-cols-3">
             {SERVICES.map((item) => (
-              <ServiceCard key={item.id} service={item} onChoose={setService} />
+              <ServiceCard key={item.id} service={item} />
             ))}
           </div>
         </div>
@@ -232,13 +233,7 @@ const Services = ({ revealed }) => {
         </section>
       )}
 
-      <Contact
-        titleLines={SERVICOS_PAGINA.contatoTitulo}
-        intro={SERVICOS_PAGINA.contatoIntro}
-        service={service}
-        onServiceChange={setService}
-        servicesLink={false}
-      />
+      <Contact titleLines={SERVICOS_PAGINA.contatoTitulo} intro={SERVICOS_PAGINA.contatoIntro} cta="Pedir orçamento" servicesLink={false} />
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, queueRefresh, matches, FINE, REDUCE } from './lib/gsap';
 import { ROUTES, navigate, resolveRoute, usePath } from './lib/router';
 import { useMediaQuery } from './hooks/useMediaQuery';
@@ -18,6 +18,8 @@ import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 import Services from './pages/Services';
 import Intro from './components/brand/Intro';
+import ContatoModal from './components/contato/ContatoModal';
+import { ContatoContext } from './components/contato/contexto';
 import { useSons } from './hooks/useSons';
 import { tocar } from './lib/som';
 
@@ -42,6 +44,14 @@ const App = () => {
     }
   });
   const introTocou = useRef(intro);
+
+  // Janela de contato: uma só para o site todo, aberta pelos botões de contato (via contexto)
+  // e pelo link direto /#contato (bio do Instagram, WhatsApp).
+  const [contato, setContato] = useState({ aberto: false, servico: '', quemAbriu: null });
+  const abrirContato = useCallback((servico, quemAbriu = null) => {
+    setContato((c) => ({ aberto: true, servico: servico ?? c.servico, quemAbriu }));
+  }, []);
+  const contatoCtx = useMemo(() => ({ abrir: abrirContato }), [abrirContato]);
   const [revealed, setRevealed] = useState(false);
   const lenis = useLenis(!reduceMotion);
 
@@ -66,6 +76,17 @@ const App = () => {
     }
     setIntro(false);
   };
+
+  // Link direto /#contato: abre a janela quando a tela de carregamento termina (nunca por cima dela)
+  useEffect(() => {
+    if (intro) return undefined;
+    const verHash = () => {
+      if (window.location.hash === '#contato') abrirContato();
+    };
+    verHash();
+    window.addEventListener('hashchange', verHash);
+    return () => window.removeEventListener('hashchange', verHash);
+  }, [intro, abrirContato]);
 
   // Recalcula o ScrollTrigger depois de fontes e imagens
   useEffect(() => {
@@ -110,6 +131,11 @@ const App = () => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const url = new URL(link.href, window.location.href);
     if (url.origin !== window.location.origin) return;
+    if (url.hash === '#contato') {
+      e.preventDefault();
+      abrirContato(undefined, link);
+      return;
+    }
     const linkPath = resolveRoute(url.pathname.replace(/\/+$/, '') || ROUTES.home);
 
     if (linkPath !== path) {
@@ -140,31 +166,40 @@ const App = () => {
 
   return (
     <LenisContext.Provider value={lenis}>
-      <div ref={rootRef} onClick={onLinkClick} className="relative min-h-screen overflow-x-clip bg-pb-fundo text-pb-apoio">
-        {intro && <Intro onDone={fimIntro} onCortina={() => setRevealed(true)} />}
-        <div ref={cortinaRef} aria-hidden="true" className="invisible fixed inset-0 z-[90] bg-pb-texto" />
-        {finePointer && !reduceMotion && <Cursor />}
-        <Navbar path={path} />
-        <main className="relative z-[1]">
-          {path === ROUTES.services ? (
-            <Services revealed={revealed} />
-          ) : (
-            <>
-              <Hero revealed={revealed} logoPronta={introTocou.current} logoEscondida={intro} />
-              <MarqueeBand />
-              <Crenca />
-              <Dor />
-              <Oferta />
-              <Projects />
-              <OtherProjects />
-              <Processo numero="06" />
-              <About />
-              <Contact numero="08" />
-            </>
-          )}
-          <Footer />
-        </main>
-      </div>
+      <ContatoContext.Provider value={contatoCtx}>
+        <div ref={rootRef} onClick={onLinkClick} className="relative min-h-screen overflow-x-clip bg-pb-fundo text-pb-apoio">
+          {intro && <Intro onDone={fimIntro} onCortina={() => setRevealed(true)} />}
+          <div ref={cortinaRef} aria-hidden="true" className="invisible fixed inset-0 z-[90] bg-pb-texto" />
+          {finePointer && !reduceMotion && <Cursor />}
+          <Navbar path={path} />
+          <main data-fora-da-janela="" className="relative z-[1]">
+            {path === ROUTES.services ? (
+              <Services revealed={revealed} />
+            ) : (
+              <>
+                <Hero revealed={revealed} logoPronta={introTocou.current} logoEscondida={intro} />
+                <MarqueeBand />
+                <Crenca />
+                <Dor />
+                <Oferta />
+                <Projects />
+                <OtherProjects />
+                <Processo numero="06" />
+                <About />
+                <Contact numero="08" />
+              </>
+            )}
+            <Footer />
+          </main>
+          <ContatoModal
+            aberto={contato.aberto}
+            servico={contato.servico}
+            onServico={(servico) => setContato((c) => ({ ...c, servico }))}
+            quemAbriu={contato.quemAbriu}
+            onFechado={() => setContato((c) => ({ ...c, aberto: false }))}
+          />
+        </div>
+      </ContatoContext.Provider>
     </LenisContext.Provider>
   );
 };

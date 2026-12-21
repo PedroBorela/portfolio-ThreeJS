@@ -77,7 +77,11 @@ const Gaveta = ({ label, name, options, value, onChange, required = false, place
     else if (e.key === 'End') setAtiva(ultimo);
     else if (e.key === 'Enter' || e.key === ' ') {
       if (ativa >= 0) escolher(ativa);
-    } else if (e.key === 'Escape' || e.key === 'Tab') {
+    } else if (e.key === 'Escape') {
+      // Esc fecha só a gaveta: não deixa chegar na janela de contato, que fecharia junto
+      e.stopPropagation();
+      setAberta(false);
+    } else if (e.key === 'Tab') {
       setAberta(false);
       return;
     } else return;

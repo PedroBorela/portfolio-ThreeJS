@@ -193,7 +193,28 @@ export const CONTATO = {
   linkServicos: 'Ver os serviços e o que está incluso',
   placeholderMensagem: 'O que o seu negócio faz, onde fica e o que você quer resolver.',
   enviado: 'Sua mensagem foi enviada! Respondo em breve.',
-  erro: 'Não consegui enviar sua mensagem. Tente de novo ou me chame por e-mail.',
+  erro: 'Não consegui enviar sua mensagem. Tente de novo ou me chame por e-mail:',
+  // Chamada final (a seção 08): o formulário mora na janela, aqui só o convite
+  cta: 'Quero ser achado',
+  ctaNota: 'Abre um formulário curto: nome, e-mail, o serviço e o que você quer resolver.',
+  // Janela de contato (abre de todos os botões de contato do site)
+  janela: {
+    rotulo: 'Contato',
+    titulo: 'Conte sobre o seu negócio',
+    intro: 'Não precisa ter tudo definido. Conte o que o negócio faz e o que você quer resolver.',
+    passosTitulo: 'O que acontece depois',
+    // Tirados do "Como funciona" (PROCESS), sem prometer nada além dele
+    passos: [
+      { titulo: 'Eu leio e respondo', texto: 'Com os próximos passos, no e-mail que você deixar.' },
+      { titulo: 'Proposta por escrito', texto: 'O que entra, o prazo e o investimento.' },
+      { titulo: 'Você vê antes', texto: 'Como vai ficar, antes de qualquer coisa ir pro ar.' },
+    ],
+    alternativa: 'Prefere e-mail ou Instagram?',
+    fechar: 'Fechar',
+    enviadoTitulo: 'Mensagem enviada',
+    enviadoTexto: 'Respondo no e-mail que você deixou, com os próximos passos.',
+    instagram: 'Seguir no Instagram',
+  },
 };
 
 // Página /servicos. `cases` aponta para títulos de FEATURED.

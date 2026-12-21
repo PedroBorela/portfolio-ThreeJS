@@ -169,6 +169,15 @@
     filter: brightness(0) invert(1);
   }
 
+  /* Mensagem de erro do formulário: vermelho com contraste nos dois temas */
+  .texto-erro {
+    color: #b42318;
+  }
+
+  :root[data-tema='escuro'] .texto-erro {
+    color: #ff8a80;
+  }
+
   /* Botões do kit */
   .btn {
     display: inline-flex;
